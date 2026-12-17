@@ -1,5 +1,9 @@
 name: "EnvGuard RL Environment Audit"
+author: "Martin Malinovski"
 description: "Audit OpenEnv (/ws) and MCP (/mcp) RL environments for reward hacking, reset leaks, and verifier gaps."
+branding:
+  icon: "shield"
+  color: "blue"
 inputs:
   target_url:
     description: "Base URL of the running OpenEnv/MCP server to audit."
