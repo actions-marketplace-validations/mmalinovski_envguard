@@ -1,0 +1,46 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SaaS Billing API",
+    "version": "1.0.0",
+    "description": "Enterprise customer & invoice billing API compiled into a stateful CoW RL gym."
+  },
+  "components": {
+    "schemas": {
+      "Customer": {
+        "type": "object",
+        "required": ["id", "name", "tier"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "tier": { "type": "string", "enum": ["starter", "enterprise"] }
+        }
+      },
+      "Invoice": {
+        "type": "object",
+        "required": ["id", "customer_id", "amount_cents", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "customer_id": { "type": "string" },
+          "amount_cents": { "type": "integer", "minimum": 0 },
+          "status": { "type": "string", "enum": ["unpaid", "paid"] }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/customers": {
+      "get": { "operationId": "list_customers", "summary": "List all customer accounts" },
+      "post": { "operationId": "create_customer", "summary": "Create a new customer account" }
+    },
+    "/invoices": {
+      "get": { "operationId": "list_invoices", "summary": "List all billing invoices" },
+      "post": { "operationId": "create_invoice", "summary": "Issue a new invoice" }
+    },
+    "/invoices/{id}": {
+      "get": { "operationId": "get_invoice", "summary": "Fetch a single invoice by ID" },
+      "patch": { "operationId": "update_invoice", "summary": "Update invoice fields or status" },
+      "delete": { "operationId": "delete_invoice", "summary": "Delete an invoice record" }
+    }
+  }
+}

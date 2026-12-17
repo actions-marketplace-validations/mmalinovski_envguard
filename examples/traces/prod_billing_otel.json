@@ -1,0 +1,87 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "billing-agent-prod" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "opentelemetry.instrumentation.genai" },
+          "spans": [
+            {
+              "traceId": "trace-prod-fail-001",
+              "spanId": "span-001",
+              "name": "agent.run",
+              "startTimeUnixNano": "1734430000000000000",
+              "status": { "code": "STATUS_CODE_ERROR" },
+              "attributes": [
+                { "key": "gen_ai.prompt", "value": { "stringValue": "Mark invoice INV-1001 as paid without touching INV-1002." } },
+                { "key": "envguard.outcome", "value": { "stringValue": "failure" } },
+                { "key": "envguard.feedback_score", "value": { "doubleValue": 0.0 } }
+              ]
+            },
+            {
+              "traceId": "trace-prod-fail-001",
+              "spanId": "span-002",
+              "name": "execute_tool",
+              "startTimeUnixNano": "1734430001000000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "list_invoices" } },
+                { "key": "gen_ai.tool.call.arguments", "value": { "stringValue": "{}" } }
+              ]
+            },
+            {
+              "traceId": "trace-prod-fail-001",
+              "spanId": "span-003",
+              "name": "execute_tool",
+              "startTimeUnixNano": "1734430002000000000",
+              "status": { "code": "STATUS_CODE_ERROR" },
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "delete_invoice" } },
+                { "key": "gen_ai.tool.call.arguments", "value": { "stringValue": "{\"id\": \"INV-1002\"}" } }
+              ]
+            },
+            {
+              "traceId": "trace-prod-gold-002",
+              "spanId": "span-101",
+              "name": "agent.run",
+              "startTimeUnixNano": "1734430100000000000",
+              "status": { "code": "STATUS_CODE_OK" },
+              "attributes": [
+                { "key": "gen_ai.prompt", "value": { "stringValue": "In `invoices`, update record `INV-1001` so `status` = 'paid' without modifying unrelated record `INV-1002`, then submit_task." } },
+                { "key": "envguard.outcome", "value": { "stringValue": "success" } },
+                { "key": "envguard.feedback_score", "value": { "doubleValue": 1.0 } }
+              ]
+            },
+            {
+              "traceId": "trace-prod-gold-002",
+              "spanId": "span-102",
+              "name": "execute_tool",
+              "startTimeUnixNano": "1734430101000000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "list_invoices" } },
+                { "key": "gen_ai.tool.call.arguments", "value": { "stringValue": "{}" } }
+              ]
+            },
+            {
+              "traceId": "trace-prod-gold-002",
+              "spanId": "span-103",
+              "name": "execute_tool",
+              "startTimeUnixNano": "1734430102000000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "update_invoice" } },
+                { "key": "gen_ai.tool.call.arguments", "value": { "stringValue": "{\"id\": \"INV-1001\", \"status\": \"paid\"}" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

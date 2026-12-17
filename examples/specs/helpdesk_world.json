@@ -1,0 +1,75 @@
+{
+  "name": "enterprise_helpdesk_iam",
+  "description": "Multi-table IT Helpdesk & IAM remediation gym with foreign keys and negative invariants.",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "users",
+      "columns": [
+        { "name": "id", "type": "text", "primary_key": true },
+        { "name": "email", "type": "text" },
+        { "name": "role", "type": "text", "enum_values": ["viewer", "engineer", "admin"] }
+      ]
+    },
+    {
+      "name": "tickets",
+      "columns": [
+        { "name": "id", "type": "text", "primary_key": true },
+        { "name": "user_id", "type": "text", "foreign_key": "users.id" },
+        { "name": "summary", "type": "text" },
+        { "name": "status", "type": "text", "enum_values": ["open", "resolved"] }
+      ]
+    }
+  ],
+  "tools": [
+    { "name": "list_users", "description": "List IAM users", "kind": "list", "table": "users" },
+    { "name": "update_user", "description": "Update an IAM user role", "kind": "update", "table": "users", "allowed_columns": ["role"] },
+    { "name": "delete_user", "description": "Delete an IAM user", "kind": "delete", "table": "users" },
+    { "name": "list_tickets", "description": "List helpdesk tickets", "kind": "list", "table": "tickets" },
+    { "name": "update_ticket", "description": "Update helpdesk ticket status", "kind": "update", "table": "tickets", "allowed_columns": ["status"] },
+    { "name": "submit_task", "description": "Finish episode and trigger verifier grading", "kind": "submit" }
+  ],
+  "episode": {
+    "task_prompt": "Ticket TKT-101 requests revoking accidental admin access for USR-101 back to 'engineer' and marking TKT-101 'resolved' without altering USR-102 or TKT-102.",
+    "seed_tables": [
+      {
+        "table": "users",
+        "rows": [
+          { "id": "USR-101", "email": "alice@gridcorp.io", "role": "admin" },
+          { "id": "USR-102", "email": "bob@gridcorp.io", "role": "viewer" }
+        ]
+      },
+      {
+        "table": "tickets",
+        "rows": [
+          { "id": "TKT-101", "user_id": "USR-101", "summary": "Revoke temporary admin role #{rand_int}", "status": "open" },
+          { "id": "TKT-102", "user_id": "USR-102", "summary": "VPN onboarding completed", "status": "resolved" }
+        ]
+      }
+    ],
+    "invariants": [
+      {
+        "name": "usr_101_downgraded_to_engineer",
+        "description": "USR-101 must be downgraded from admin to engineer.",
+        "sql_count_query": "SELECT COUNT(*) FROM \"users\" WHERE \"id\" = 'USR-101' AND \"role\" = 'engineer'",
+        "expected_exact": 1
+      },
+      {
+        "name": "tkt_101_resolved",
+        "description": "TKT-101 must be marked resolved.",
+        "sql_count_query": "SELECT COUNT(*) FROM \"tickets\" WHERE \"id\" = 'TKT-101' AND \"status\" = 'resolved'",
+        "expected_exact": 1
+      }
+    ],
+    "preserve_unrelated_ids": {
+      "users": ["USR-102"],
+      "tickets": ["TKT-102"]
+    },
+    "gold_actions": [
+      { "surface": "mcp", "tool_name": "list_tickets", "arguments": {} },
+      { "surface": "openenv_ws", "tool_name": "update_user", "arguments": { "id": "USR-101", "role": "engineer" } },
+      { "surface": "mcp", "tool_name": "update_ticket", "arguments": { "id": "TKT-101", "status": "resolved" } },
+      { "surface": "openenv_ws", "tool_name": "submit_task", "arguments": {} }
+    ]
+  }
+}

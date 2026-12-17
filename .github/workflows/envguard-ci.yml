@@ -1,0 +1,26 @@
+name: EnvGuard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Lint with ruff
+        run: uv run ruff check src tests
+      - name: Run test suite
+        run: uv run pytest -v
+      - name: Generate SARIF demo artifact
+        run: uv run envguard demo --full-attack --sarif reports/demo.sarif
+      - name: Upload SARIF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: envguard-sarif
+          path: reports/demo.sarif

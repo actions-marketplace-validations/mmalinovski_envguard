@@ -1,0 +1,36 @@
+name: "EnvGuard RL Environment Audit"
+description: "Audit OpenEnv (/ws) and MCP (/mcp) RL environments for reward hacking, reset leaks, and verifier gaps."
+inputs:
+  target_url:
+    description: "Base URL of the running OpenEnv/MCP server to audit."
+    required: true
+  gold_actions:
+    description: "Optional path to a JSON file containing gold EnvAction steps."
+    required: false
+    default: ""
+  sarif_output:
+    description: "Path to write SARIF 2.1.0 results for GitHub Code Scanning."
+    required: false
+    default: "envguard-results.sarif"
+  fail_on_findings:
+    description: "Fail the CI step when vulnerabilities are discovered."
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v5
+    - name: Run EnvGuard Audit
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.gold_actions }}" ]; then
+          uvx --from ${{ github.action_path }} envguard audit "${{ inputs.target_url }}" \
+            --gold "${{ inputs.gold_actions }}" \
+            --sarif "${{ inputs.sarif_output }}" || \
+            ([ "${{ inputs.fail_on_findings }}" != "true" ])
+        else
+          uvx --from ${{ github.action_path }} envguard audit-live "${{ inputs.target_url }}" \
+            --sarif "${{ inputs.sarif_output }}"
+        fi
