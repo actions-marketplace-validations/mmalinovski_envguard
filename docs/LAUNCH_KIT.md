@@ -95,7 +95,7 @@ To test the thesis, I swept 37 live `RUNNING` OpenEnv Spaces on Hugging Face Hub
 
 Alongside the auditor + SARIF 2.1.0 GitHub Action, Phase 2 includes an **OpenAPI 3.x / WorldSpec → Stateful SQLite OpenEnv+MCP compiler** using SQLite's native C-level `serialize()`/`deserialize()` byte buffers for Copy-on-Write branching: **0.0037 ms p50 restore (270,270 restores/sec)**—enabling mid-episode MCTS/GRPO branching without slow Docker resets—plus Phase 3 ingestion of OpenTelemetry GenAI traces straight into `SFT` / `DPO` / `GRPO` (`TRL`) datasets.
 
-Repo + full benchmark table: `<GITHUB_REPO_URL>`
+Repo + full benchmark table: `https://github.com/mmalinovski/envguard`
 Would love feedback from anyone building RLVR environments or post-training pipelines!
 
 ---
@@ -125,7 +125,7 @@ Detecting bugs isn't enough—we also built:
 **4/4**
 Every finding has a 1-command repro (`envguard audit-live <url>`) and we've shared repros with the Space authors.
 
-Full benchmark report & MIT-licensed repo: `<GITHUB_REPO_URL>`
+Full benchmark report & MIT-licensed repo: `https://github.com/mmalinovski/envguard`
 
 If you're building private RLVR / MCP environments and want to stress-test your verifiers before a GPU run, DMs are open.
 

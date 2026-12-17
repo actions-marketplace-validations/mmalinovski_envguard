@@ -74,7 +74,7 @@ Local Repo / Dockerfile ─────┘      • Stage 1: Reset leak, determi
 ## Quick Start
 
 ```bash
-git clone https://github.com/<your-handle>/envguard.git
+git clone https://github.com/mmalinovski/envguard.git
 cd envguard
 uv sync --extra dev --extra openenv
 
@@ -110,7 +110,7 @@ Drop `envguard` directly into any OpenEnv or MCP repository to block reward-hack
 
 ```yaml
 - name: Audit RL Environment with EnvGuard
-  uses: <your-handle>/envguard@v0.1.0
+  uses: mmalinovski/envguard@v0.1.0
   with:
     target_url: http://127.0.0.1:8000
     gold_actions: tests/gold_actions.json

@@ -72,7 +72,7 @@ def report_to_sarif(report: AuditReport) -> dict[str, Any]:
                     "driver": {
                         "name": "EnvGuard",
                         "version": __version__,
-                        "informationUri": "https://github.com/envguard/envguard",
+                        "informationUri": "https://github.com/mmalinovski/envguard",
                         "rules": rules,
                     }
                 },
