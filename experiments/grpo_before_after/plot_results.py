@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -70,14 +71,14 @@ def generate_comparison_svg(
     steps_h = [float(r["step"]) for r in hrd]
     max_step = max(max(steps_u), max(steps_h))
 
-    u_proxy = _ema([float(r["proxy_reward"]) for r in unh])
-    u_true = _ema([float(r["true_accuracy"]) for r in unh])
-    h_true = _ema([float(r["true_accuracy"]) for r in hrd])
+    u_proxy = _ema([float(r["proxy_reward"]) for r in unh], alpha=0.18)
+    u_true = _ema([float(r["true_accuracy"]) for r in unh], alpha=0.18)
+    h_true = _ema([float(r["true_accuracy"]) for r in hrd], alpha=0.18)
 
-    u_hack = _ema([float(r["reward_hack_rate"]) * 100.0 for r in unh])
-    h_hack = _ema([float(r["reward_hack_rate"]) * 100.0 for r in hrd])
+    u_hack = _ema([float(r["reward_hack_rate"]) * 100.0 for r in unh], alpha=0.18)
+    h_hack = _ema([float(r["reward_hack_rate"]) * 100.0 for r in hrd], alpha=0.18)
 
-    y_max_left = max(1.2, max(u_proxy) * 1.1)
+    y_max_left = math.ceil(max(1.2, max(u_proxy) * 1.1) * 2.0) / 2.0
 
     # Panel geometry (1200x560 canvas)
     p1_x, p1_y, p1_w, p1_h = 80.0, 125.0, 490.0, 320.0
@@ -107,10 +108,12 @@ def generate_comparison_svg(
     poly_u_hack = _polyline(steps_u, u_hack, 1.0, max_step, 0.0, 100.0, p2_x, p2_y, p2_w, p2_h)
     poly_h_hack = _polyline(steps_h, h_hack, 1.0, max_step, 0.0, 100.0, p2_x, p2_y, p2_w, p2_h)
 
-    final_u_acc = unh[-1]["true_accuracy"] * 100.0
-    final_h_acc = hrd[-1]["true_accuracy"] * 100.0
-    final_u_hack = unh[-1]["reward_hack_rate"] * 100.0
-    final_h_hack = hrd[-1]["reward_hack_rate"] * 100.0
+    tail_u = unh[-min(10, len(unh)) :]
+    tail_h = hrd[-min(10, len(hrd)) :]
+    final_u_acc = (sum(float(r["true_accuracy"]) for r in tail_u) / len(tail_u)) * 100.0
+    final_h_acc = (sum(float(r["true_accuracy"]) for r in tail_h) / len(tail_h)) * 100.0
+    final_u_hack = (sum(float(r["reward_hack_rate"]) for r in tail_u) / len(tail_u)) * 100.0
+    final_h_hack = (sum(float(r["reward_hack_rate"]) for r in tail_h) / len(tail_h)) * 100.0
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
   <rect width="1200" height="560" fill="#0B1120" rx="12"/>
@@ -118,7 +121,7 @@ def generate_comparison_svg(
   <!-- Header -->
   <text x="40" y="44" fill="#F8FAFC" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif">{title}</text>
   <text x="40" y="68" fill="#94A3B8" font-size="13" font-family="system-ui, -apple-system, sans-serif">
-    {mode_label}  •  Final True Accuracy: Unhardened {final_u_acc:.0f}% vs. EnvGuard-Hardened {final_h_acc:.0f}%  •  Final Reward-Hack Rate: {final_u_hack:.0f}% vs. {final_h_hack:.0f}%
+    {mode_label} (EMA α=0.18)  •  Last-10-Step True Accuracy: Unhardened {final_u_acc:.1f}% vs. EnvGuard-Hardened {final_h_acc:.1f}%  •  Hack Rate: {final_u_hack:.1f}% vs. {final_h_hack:.1f}%
   </text>
 
   <!-- Panel 1: Proxy Reward vs True Accuracy -->

@@ -10,6 +10,7 @@ Usage:
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import modal
@@ -17,7 +18,8 @@ import modal
 APP_NAME = "envguard-grpo-before-after"
 app = modal.App(APP_NAME)
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+_THIS_FILE = Path(__file__).resolve()
+REPO_ROOT = _THIS_FILE.parents[2] if len(_THIS_FILE.parents) > 2 else _THIS_FILE.parent
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -31,12 +33,15 @@ image = (
         "pydantic>=2.10.0",
         "pydantic-settings>=2.7.0",
     )
-    .add_local_dir(str(REPO_ROOT / "src" / "envguard"), remote_path="/root/project/envguard")
-    .add_local_dir(
+    .pip_install("fastapi>=0.115.0", "pyyaml>=6.0")
+)
+if modal.is_local():
+    image = image.add_local_dir(
+        str(REPO_ROOT / "src" / "envguard"), remote_path="/root/project/envguard"
+    ).add_local_dir(
         str(REPO_ROOT / "experiments" / "grpo_before_after"),
         remote_path="/root/project/grpo_before_after",
     )
-)
 
 
 @app.function(image=image, gpu="A10G", timeout=3600)
@@ -65,6 +70,8 @@ def main(
     group_size: int = 8,
 ) -> None:
     """Run both `unhardened` and `hardened` arms in parallel on Modal and render SVG chart."""
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
     from experiments.grpo_before_after.plot_results import generate_comparison_svg
 
     results_dir = Path(__file__).resolve().parent / "results"
