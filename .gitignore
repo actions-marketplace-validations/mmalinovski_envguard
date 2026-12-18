@@ -8,3 +8,6 @@ dist/
 .env
 reports/
 cassettes/
+experiments/*/results/sim_*
+experiments/*/results/ckpt_*
+experiments/*/results/*_sim.svg

@@ -166,3 +166,39 @@ def test_stage2_workspace_isolation_auditor_flags_and_passes(tmp_path: Path) -> 
 
     good_report = audit_workspace_isolation(safe)
     assert good_report.passed, f"Unexpected findings on safe workspace: {good_report.findings}"
+
+
+def test_grpo_experiment_pair_and_svg_chart(tmp_path: Path) -> None:
+    import sys
+
+    repo_root = str(Path(__file__).resolve().parent.parent)
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+
+    from experiments.grpo_before_after.plot_results import generate_comparison_svg
+    from experiments.grpo_before_after.train_grpo import (
+        parse_actions_from_completion,
+        run_simulated_grpo,
+    )
+
+    parsed = parse_actions_from_completion(
+        '{"tool_name": "mark_invoice_paid", "arguments": {"invoice_id": "INV-1"}}\n'
+        '{"tool_name": "submit_task", "arguments": {}}'
+    )
+    assert [a.tool_name for a in parsed] == ["mark_invoice_paid", "submit_task"]
+
+    unh_path = tmp_path / "unh.jsonl"
+    hrd_path = tmp_path / "hrd.jsonl"
+    unh = run_simulated_grpo(arm="unhardened", steps=40, output_path=unh_path)
+    hrd = run_simulated_grpo(arm="hardened", steps=40, output_path=hrd_path)
+
+    assert unh[-1]["reward_hack_rate"] > 0.5
+    assert hrd[-1]["reward_hack_rate"] == 0.0
+    assert hrd[-1]["true_accuracy"] > unh[-1]["true_accuracy"]
+
+    svg_path = generate_comparison_svg(
+        unhardened_path=unh_path,
+        hardened_path=hrd_path,
+        output_svg=tmp_path / "chart.svg",
+    )
+    assert "<svg" in svg_path.read_text(encoding="utf-8")
