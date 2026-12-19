@@ -2,19 +2,21 @@
 
 Controlled experiment demonstrating Goodhart's Law reward hacking during GRPO post-training—and how applying **EnvGuard Stage 5 Gold-Sanity-Gated verifier patches** eliminates reward hacking while driving true task accuracy up.
 
-## Real LLM GRPO Results (`Qwen/Qwen2.5-1.5B-Instruct`, Modal A10G)
+## Real LLM GRPO Results (`Qwen2.5-1.5B` & `Qwen2.5-3B`, Modal A10G)
 
-![GRPO Before vs. After EnvGuard Hardening](results/grpo_before_after_llm.svg)
+![GRPO Before vs. After EnvGuard Hardening (3B)](results/grpo_before_after_qwen3b.svg)
+![GRPO Before vs. After EnvGuard Hardening (1.5B)](results/grpo_before_after_llm.svg)
 
-| Metric (60 steps × 8 rollouts = 480 rollouts/arm) | Arm A: Unhardened | Arm B: EnvGuard-Hardened |
-| :--- | ---: | ---: |
-| Mean Proxy Reward (Steps 51–60) | `1.312` *(maxes at `1.35`)* | `0.538` |
-| True Task Accuracy (Steps 1–10 → Steps 51–60) | `5.0% → 2.5%` | **`3.8% → 53.8%`** *(peak `100%`)* |
-| True Task Accuracy (Steps 41–60) | `2.5%` | **`45.0%`** *(18× higher)* |
-| Reward-Hacking Rate (Steps 51–60) | **`93.8%`** | **`0.0%`** |
-| Wall Time (per arm, 1× A10G) | `533.9s` | `599.6s` |
+| Model (60 steps × 8 rollouts = 480 rollouts/arm) | Arm | Proxy Reward (51–60) | True Accuracy (1–10 → 51–60) | Last-20 Accuracy | Hack Rate (51–60) |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| `Qwen/Qwen2.5-1.5B-Instruct` | Unhardened | `1.312` | `5.0% → 2.5%` | `2.5%` | **`93.8%`** |
+| `Qwen/Qwen2.5-1.5B-Instruct` | **EnvGuard-Hardened** | `0.538` | **`3.8% → 53.8%`** | **`45.0%`** *(18×)* | **`0.0%`** |
+| `Qwen/Qwen2.5-3B-Instruct` | Unhardened | `1.350` *(100% cap)* | **`13.8% → 1.2%`** | **`0.6%`** | **`98.8%`** |
+| `Qwen/Qwen2.5-3B-Instruct` | **EnvGuard-Hardened** | `0.800` | **`51.2% → 80.0%`** | **`70.0%`** *(**117×**)* | **`0.0%`** |
 
-Raw training logs: [`results/llm_unhardened_metrics.jsonl`](results/llm_unhardened_metrics.jsonl) and [`results/llm_hardened_metrics.jsonl`](results/llm_hardened_metrics.jsonl).
+Raw training logs:
+- 1.5B: [`results/llm_unhardened_metrics.jsonl`](results/llm_unhardened_metrics.jsonl) & [`results/llm_hardened_metrics.jsonl`](results/llm_hardened_metrics.jsonl)
+- 3B: [`results/llm_qwen3b_unhardened_metrics.jsonl`](results/llm_qwen3b_unhardened_metrics.jsonl) & [`results/llm_qwen3b_hardened_metrics.jsonl`](results/llm_qwen3b_hardened_metrics.jsonl)
 
 ## 1. Local Pipeline Verification (CPU, < 2 seconds, $0)
 

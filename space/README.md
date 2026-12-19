@@ -1,12 +1,12 @@
 ---
 title: EnvGuard Live Auditor
 emoji: 🛡️
-colorFrom: emerald
-colorTo: slate
+colorFrom: green
+colorTo: gray
 sdk: static
 pinned: false
 license: mit
-short_description: Live 5-stage adversarial verifier auditor for OpenEnv & MCP RL environments
+short_description: Live 5-stage verifier auditor for OpenEnv & MCP RL gyms
 ---
 
 # EnvGuard Live Auditor

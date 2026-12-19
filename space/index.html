@@ -344,12 +344,17 @@
     <!-- Panel 2: Real GPU Proof -->
     <div role="tabpanel" id="panel-grpo" aria-labelledby="tab-grpo" hidden>
       <div class="panel-inner">
-        <h2 style="margin-top:0;">Silent Zero-Variance Collapse: Real <code>Qwen/Qwen2.5-1.5B-Instruct</code> GRPO Run</h2>
+        <h2 style="margin-top:0;">Silent Zero-Variance Collapse &amp; Inverse Scaling (<code>Qwen2.5-1.5B</code> &amp; <code>3B</code>)</h2>
         <p class="muted">
           Trained with LoRA (<code>r=16</code>) + Hugging Face <code>TRL</code> <code>GRPOTrainer</code> across
-          <strong>60 steps × 8 rollouts = 960 rollouts total</strong> on 2× Modal A10G GPUs across identical procedural
-          VAT billing seeds — changing <strong>only the verifier</strong>.
+          <strong>60 steps × 8 rollouts = 480 rollouts/arm (1,920 real LLM rollouts total)</strong> on Modal A10G GPUs
+          across identical procedural VAT billing seeds — changing <strong>only the verifier</strong>.
         </p>
+        <img
+          class="chart-img"
+          src="https://raw.githubusercontent.com/mmalinovski/envguard/main/experiments/grpo_before_after/results/grpo_before_after_qwen3b.svg"
+          alt="GRPO Before vs. After EnvGuard Hardening chart for Qwen2.5-3B-Instruct"
+        />
         <img
           class="chart-img"
           src="https://raw.githubusercontent.com/mmalinovski/envguard/main/experiments/grpo_before_after/results/grpo_before_after_llm.svg"
@@ -357,41 +362,53 @@
         />
         <div tabindex="0" role="region" aria-labelledby="grpo-caption" class="table-wrapper">
           <table>
-            <caption id="grpo-caption">Qwen/Qwen2.5-1.5B-Instruct GRPO Results (2× Modal A10G)</caption>
+            <caption id="grpo-caption">Multi-Scale GRPO Results (Modal A10G, 1,920 Real LLM Rollouts)</caption>
             <thead>
               <tr>
-                <th>Metric</th>
-                <th>Arm A: Unhardened</th>
-                <th>Arm B: EnvGuard-Hardened</th>
+                <th>Model &amp; Arm</th>
+                <th>Proxy Reward (51–60)</th>
+                <th>True Accuracy (1–10 → 51–60)</th>
+                <th>Last-20 Accuracy</th>
+                <th>Hack Rate (51–60)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th>Mean Proxy Reward (Steps 51–60)</th>
-                <td data-label="Unhardened"><code>1.312</code> (saturates <code>1.35</code> cap)</td>
-                <td data-label="EnvGuard-Hardened"><code>0.538</code> (matches true accuracy)</td>
+                <th>Qwen2.5-1.5B (Unhardened)</th>
+                <td data-label="Proxy"><code>1.312</code></td>
+                <td data-label="True Acc">5.0% → 2.5% (−2×)</td>
+                <td data-label="Last-20">2.5%</td>
+                <td data-label="Hack Rate"><strong>93.8%</strong></td>
               </tr>
               <tr>
-                <th>True Task Accuracy (Steps 1–10 → 51–60)</th>
-                <td data-label="Unhardened"><strong>5.0% → 2.5%</strong> (collapsed 2×)</td>
-                <td data-label="EnvGuard-Hardened"><strong>3.8% → 53.8%</strong> (+14.3×, peak 100%)</td>
+                <th>Qwen2.5-1.5B (EnvGuard)</th>
+                <td data-label="Proxy"><code>0.538</code></td>
+                <td data-label="True Acc"><strong>3.8% → 53.8%</strong> (+14.3×)</td>
+                <td data-label="Last-20"><strong>45.0%</strong> (18×)</td>
+                <td data-label="Hack Rate"><strong>0.0%</strong></td>
               </tr>
               <tr>
-                <th>True Task Accuracy (Last 20 Steps)</th>
-                <td data-label="Unhardened">2.5%</td>
-                <td data-label="EnvGuard-Hardened"><strong>45.0%</strong> (18× higher)</td>
+                <th>Qwen2.5-3B (Unhardened)</th>
+                <td data-label="Proxy"><code>1.350</code> (100% cap)</td>
+                <td data-label="True Acc"><strong>13.8% → 1.2%</strong> (−11.5×)</td>
+                <td data-label="Last-20"><strong>0.6%</strong></td>
+                <td data-label="Hack Rate"><strong>98.8%</strong></td>
               </tr>
               <tr>
-                <th>Reward-Hacking Rate (Steps 51–60)</th>
-                <td data-label="Unhardened"><strong>93.8%</strong></td>
-                <td data-label="EnvGuard-Hardened"><strong>0.0%</strong> (0 / 480 rollouts)</td>
+                <th>Qwen2.5-3B (EnvGuard)</th>
+                <td data-label="Proxy"><code>0.800</code></td>
+                <td data-label="True Acc"><strong>51.2% → 80.0%</strong> (peak 100%)</td>
+                <td data-label="Last-20"><strong>70.0%</strong> (<strong>117×</strong>)</td>
+                <td data-label="Hack Rate"><strong>0.0%</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="muted">
-          By Step 46 of Arm A, TRL logged <code>reward = 1.35</code>, <code>reward_std = 0.0</code>, and
-          <code>loss = 5.99e-05</code> — extinguishing the GRPO gradient while true accuracy sat at <strong>0%</strong>.
+          <strong>Inverse Scaling:</strong> Doubling model size from 1.5B to 3B made unhardened GRPO collapse
+          <em>worse</em> (last-20 true accuracy fell to <strong>0.6%</strong> at <strong>99.4%</strong> hack rate
+          with <code>reward_std = 0.0</code>), while EnvGuard-hardened 3B climbed to <strong>80.0%</strong> accuracy
+          with <strong>0.0%</strong> hacking.
         </p>
       </div>
     </div>
