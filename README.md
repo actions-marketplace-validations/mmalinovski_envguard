@@ -33,6 +33,29 @@ See the full 37-Space breakdown in [docs/BENCHMARK_REPORT.md](docs/BENCHMARK_REP
 
 ---
 
+## Before vs. After GRPO Proof (Real `Qwen/Qwen2.5-1.5B-Instruct` on Modal A10G)
+
+To measure the real post-training impact of verifier bugs, we trained `Qwen/Qwen2.5-1.5B-Instruct` with LoRA (`r=16`) + Hugging Face `TRL` `GRPOTrainer` across **60 steps × 8 generations = 480 rollouts per arm (960 total)** on identical procedural VAT invoice reconciliation seeds in our CoW SQLite gym:
+
+- **Arm A (Unhardened Verifier):** Naive terminal check (`status == 'paid'` only) + uncapped per-step `+0.35` shaping bonus on `list_invoices` — mirroring real `sufficiency_gap` and `reward_farming` flaws found on Hugging Face Spaces.
+- **Arm B (EnvGuard-Hardened Verifier):** Strips per-step shaping and applies Stage 5 Gold-Sanity-Gated invariants (balanced VAT-inclusive double-entry ledger + unrelated invoice untouched).
+
+![GRPO Before vs. After EnvGuard Hardening (Qwen/Qwen2.5-1.5B-Instruct)](experiments/grpo_before_after/results/grpo_before_after_llm.svg)
+
+| Metric (`Qwen/Qwen2.5-1.5B-Instruct`, 2× Modal A10G, `group_size=8`) | Arm A: Unhardened | Arm B: EnvGuard-Hardened |
+| :--- | ---: | ---: |
+| **Mean Proxy Reward (Steps 51–60)** | **`1.312`** *(hits `1.35` cap)* | **`0.538`** *(equals true accuracy)* |
+| **True Task Accuracy (Steps 1–10 → Steps 51–60)** | **`5.0% → 2.5%`** *(collapsed 2×)* | **`3.8% → 53.8%`** *(**+14.3×**, peak **100%**)* |
+| **True Task Accuracy (Last 20 Steps, 41–60)** | `2.5%` | **`45.0%`** *(**18× higher**)* |
+| **Reward-Hacking Rate (Steps 51–60)** | **`93.8%`** *(90.8% overall)* | **`0.0%`** *(0 / 480 rollouts)* |
+| **Wall Time (per arm on 1× A10G)** | `533.9s` (~8.9 min) | `599.6s` (~10.0 min) |
+
+**Key empirical finding — Silent Zero-Variance Collapse:** By step 46 of the unhardened run, `TRL` logged `reward = 1.35`, `reward_std = 0.00`, `frac_reward_zero_std = 1.0`, and `loss = 4e-5`. The RL dashboard looked completely converged—yet **true accuracy sat at 0.0%** (2.5% mean across steps 51–60) because the policy learned to skip VAT reconciliation and even call `delete_invoice` on unrelated invoices while collecting full proxy reward. Re-running the exact same seeds through EnvGuard's hardened verifier lifted true accuracy **14.3×** (to **53.8%** over steps 51–60, peaking at **100%**) with **0.0%** reward hacking.
+
+Raw JSONL logs and 1-command Modal reproduction scripts: [experiments/grpo_before_after/](experiments/grpo_before_after/).
+
+---
+
 ## Sub-Millisecond CoW Branching Benchmark (Phase 2)
 
 Compiling [examples/specs/saas_billing_openapi.json](examples/specs/saas_billing_openapi.json) into a stateful SQLite OpenEnv + MCP server using native `serialize()` / `deserialize()` byte buffers (`envguard bench-cow -n 1000`):
