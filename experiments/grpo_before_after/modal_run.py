@@ -68,6 +68,7 @@ def main(
     model: str = "Qwen/Qwen2.5-1.5B-Instruct",
     steps: int = 60,
     group_size: int = 8,
+    tag: str = "",
 ) -> None:
     """Run both `unhardened` and `hardened` arms in parallel on Modal and render SVG chart."""
     if str(REPO_ROOT) not in sys.path:
@@ -84,12 +85,14 @@ def main(
     unhardened_jsonl = unhardened_handle.get()
     hardened_jsonl = hardened_handle.get()
 
-    unhardened_path = results_dir / "llm_unhardened_metrics.jsonl"
-    hardened_path = results_dir / "llm_hardened_metrics.jsonl"
+    suffix = f"_{tag}" if tag else ""
+    unhardened_path = results_dir / f"llm{suffix}_unhardened_metrics.jsonl"
+    hardened_path = results_dir / f"llm{suffix}_hardened_metrics.jsonl"
     unhardened_path.write_text(unhardened_jsonl, encoding="utf-8")
     hardened_path.write_text(hardened_jsonl, encoding="utf-8")
 
-    chart_path = results_dir / "grpo_before_after_llm.svg"
+    chart_name = f"grpo_before_after_{tag}.svg" if tag else "grpo_before_after_llm.svg"
+    chart_path = results_dir / chart_name
     generate_comparison_svg(
         unhardened_path=unhardened_path,
         hardened_path=hardened_path,
