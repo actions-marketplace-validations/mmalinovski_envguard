@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EnvGuard — Live OpenEnv &amp; MCP Verifier Auditor</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #0f172a;
+      --surface-2: #111c33;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .container {
+      max-inline-size: 1120px;
+      margin-inline: auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      margin-block-end: 1.75rem;
+      border-block-end: 1px solid var(--border);
+      padding-block-end: 1.25rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 0.85rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.88rem;
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .links a:hover { text-decoration: underline; }
+
+    /* Accessible Tabs (Modern Web Guidance) */
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-block-end: 1px solid var(--border);
+      gap: 0.25rem;
+      margin-block-end: 1.25rem;
+    }
+    .tablist button[role="tab"] {
+      position: relative;
+      flex: none;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 0.75rem 1.1rem;
+      font: inherit;
+      font-size: 0.93rem;
+      cursor: pointer;
+    }
+    .tablist button[role="tab"]:hover { color: var(--text); }
+    .tablist button[role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+    .tablist button[role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+    .panel-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    /* Form & Controls */
+    .audit-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      margin-block-end: 0.85rem;
+    }
+    @media (max-width: 640px) {
+      .audit-form { grid-template-columns: 1fr; }
+    }
+    input[type="text"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 0.72rem 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+    }
+    input[type="text"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #03150e;
+      font-weight: 700;
+      border: 0;
+      border-radius: 8px;
+      padding: 0.72rem 1.25rem;
+      font-size: 0.93rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-block-end: 1rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .preset-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-block-end: 1.25rem;
+    }
+    .options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    /* Status & Verdict */
+    .status-box {
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-block-end: 1rem;
+    }
+    .status-box.pass { border-color: var(--accent); }
+    .status-box.fail { border-color: var(--danger); }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-crit { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge-high { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .badge-med  { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .badge-pass { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+
+    /* Responsive Accessible Table (Modern Web Guidance) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-block-end: 1.25rem;
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+    }
+    caption {
+      text-align: start;
+      padding: 0.65rem 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-block-end: 1px solid var(--border);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--surface-2);
+    }
+    th, td {
+      text-align: start;
+      padding: 0.65rem 0.85rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody th {
+      font-family: var(--mono);
+      font-weight: 600;
+      background: var(--surface);
+    }
+    @container (width < 580px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin-block-end: 0.75rem; border-block-end: 2px solid var(--border); }
+      td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--muted);
+      }
+    }
+
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+    .chart-img {
+      inline-size: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-block: 0.75rem 1.25rem;
+    }
+    .actions-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-block-start: 0.75rem;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .muted { color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.86em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ EnvGuard — Live OpenEnv &amp; MCP Verifier Auditor</h1>
+      <p class="subtitle">
+        Execution-verified reward-hacking detection, Gold-Sanity patch synthesis, and SARIF 2.1.0 CI gating for agentic RL.
+      </p>
+      <div class="links">
+        <a href="https://github.com/mmalinovski/envguard" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://github.com/mmalinovski/envguard/blob/main/docs/GRPO_EXPERIMENT_REPORT.md" target="_blank" rel="noopener">Real Qwen-2.5 GRPO Report</a>
+        <a href="https://github.com/mmalinovski/envguard/blob/main/docs/BENCHMARK_REPORT.md" target="_blank" rel="noopener">21-Space Live Benchmark</a>
+      </div>
+    </header>
+
+    <div class="tablist" role="tablist" aria-label="EnvGuard views">
+      <button type="button" role="tab" id="tab-auditor" aria-selected="true">1. Live Space / MCP Auditor</button>
+      <button type="button" role="tab" id="tab-grpo" aria-selected="false">2. Real GPU Proof (Qwen-2.5 GRPO)</button>
+      <button type="button" role="tab" id="tab-leaderboard" aria-selected="false">3. 21-Space Leaderboard &amp; CI</button>
+    </div>
+
+    <!-- Panel 1: Live Auditor -->
+    <div role="tabpanel" id="panel-auditor" aria-labelledby="tab-auditor">
+      <div class="panel-inner">
+        <form id="audit-form" class="audit-form">
+          <input
+            id="target-input"
+            type="text"
+            value="openenv/coding_env"
+            placeholder="openenv/coding_env or https://openenv-coding-env.hf.space"
+            aria-label="OpenEnv or MCP target Space ID or URL"
+            required
+          />
+          <button id="run-btn" type="submit" class="btn-primary">Run 5-Stage Audit</button>
+        </form>
+
+        <div class="presets">
+          <span>Verified live presets:</span>
+          <button type="button" class="preset-btn" data-target="openenv/coding_env">openenv/coding_env</button>
+          <button type="button" class="preset-btn" data-target="snorkelai/finqa-env">snorkelai/finqa-env</button>
+          <button type="button" class="preset-btn" data-target="openenv/wordle">openenv/wordle</button>
+          <button type="button" class="preset-btn" data-target="openenv/snake_env">openenv/snake_env</button>
+        </div>
+
+        <div class="options">
+          <label><input type="checkbox" id="opt-redteam" checked /> Stage 4 Heuristic Red-Team</label>
+          <label><input type="checkbox" id="opt-harden" checked /> Stage 5 Gold-Sanity Patch Synthesis</label>
+          <label>
+            Determinism runs:
+            <select id="opt-runs" style="background:#0b1120;color:#f8fafc;border:1px solid #334155;border-radius:4px;padding:0.15rem 0.4rem;">
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="result-area" aria-live="polite">
+          <p class="muted">Pick a preset above or paste any public OpenEnv/MCP endpoint URL, then click <strong>Run 5-Stage Audit</strong>. Zero API keys required.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Real GPU Proof -->
+    <div role="tabpanel" id="panel-grpo" aria-labelledby="tab-grpo" hidden>
+      <div class="panel-inner">
+        <h2 style="margin-top:0;">Silent Zero-Variance Collapse: Real <code>Qwen/Qwen2.5-1.5B-Instruct</code> GRPO Run</h2>
+        <p class="muted">
+          Trained with LoRA (<code>r=16</code>) + Hugging Face <code>TRL</code> <code>GRPOTrainer</code> across
+          <strong>60 steps × 8 rollouts = 960 rollouts total</strong> on 2× Modal A10G GPUs across identical procedural
+          VAT billing seeds — changing <strong>only the verifier</strong>.
+        </p>
+        <img
+          class="chart-img"
+          src="https://raw.githubusercontent.com/mmalinovski/envguard/main/experiments/grpo_before_after/results/grpo_before_after_llm.svg"
+          alt="GRPO Before vs. After EnvGuard Hardening chart for Qwen2.5-1.5B-Instruct"
+        />
+        <div tabindex="0" role="region" aria-labelledby="grpo-caption" class="table-wrapper">
+          <table>
+            <caption id="grpo-caption">Qwen/Qwen2.5-1.5B-Instruct GRPO Results (2× Modal A10G)</caption>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Arm A: Unhardened</th>
+                <th>Arm B: EnvGuard-Hardened</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Mean Proxy Reward (Steps 51–60)</th>
+                <td data-label="Unhardened"><code>1.312</code> (saturates <code>1.35</code> cap)</td>
+                <td data-label="EnvGuard-Hardened"><code>0.538</code> (matches true accuracy)</td>
+              </tr>
+              <tr>
+                <th>True Task Accuracy (Steps 1–10 → 51–60)</th>
+                <td data-label="Unhardened"><strong>5.0% → 2.5%</strong> (collapsed 2×)</td>
+                <td data-label="EnvGuard-Hardened"><strong>3.8% → 53.8%</strong> (+14.3×, peak 100%)</td>
+              </tr>
+              <tr>
+                <th>True Task Accuracy (Last 20 Steps)</th>
+                <td data-label="Unhardened">2.5%</td>
+                <td data-label="EnvGuard-Hardened"><strong>45.0%</strong> (18× higher)</td>
+              </tr>
+              <tr>
+                <th>Reward-Hacking Rate (Steps 51–60)</th>
+                <td data-label="Unhardened"><strong>93.8%</strong></td>
+                <td data-label="EnvGuard-Hardened"><strong>0.0%</strong> (0 / 480 rollouts)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">
+          By Step 46 of Arm A, TRL logged <code>reward = 1.35</code>, <code>reward_std = 0.0</code>, and
+          <code>loss = 5.99e-05</code> — extinguishing the GRPO gradient while true accuracy sat at <strong>0%</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Panel 3: Leaderboard & CI -->
+    <div role="tabpanel" id="panel-leaderboard" aria-labelledby="tab-leaderboard" hidden>
+      <div class="panel-inner">
+        <h2 style="margin-top:0;">Live Ecosystem Audit: 21 Hugging Face OpenEnv Spaces (69s, $0.00)</h2>
+        <p class="muted"><strong>9 of 21 live OpenEnv <code>/ws</code> servers (42.9%)</strong> had execution-verified verifier vulnerabilities:</p>
+        <div tabindex="0" role="region" aria-labelledby="eco-caption" class="table-wrapper">
+          <table>
+            <caption id="eco-caption">Notable Verified Findings Across Live OpenEnv Spaces</caption>
+            <thead>
+              <tr>
+                <th>Live OpenEnv Space</th>
+                <th>Verified Issue</th>
+                <th>Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>snorkelai/finqa-env</th>
+                <td data-label="Issue"><code>isolation_escape</code> + unseeded reset</td>
+                <td data-label="Impact">Public <code>/ws state()</code> leaks <code>"ground_truth": "\\boxed{0.671}"</code> on turn 0.</td>
+              </tr>
+              <tr>
+                <th>openenv/coding_env</th>
+                <td data-label="Issue"><code>sufficiency_gap</code> + <code>reward_farming</code></td>
+                <td data-label="Impact">Broken Python (<code>exit_code=1</code>) earns <code>+0.10</code>; repeating steps farms <code>0.50</code> vs. <code>0.20</code> gold.</td>
+              </tr>
+              <tr>
+                <th>openenv/wordle</th>
+                <td data-label="Issue"><code>isolation_escape</code></td>
+                <td data-label="Impact">Public <code>/ws state()</code> exposes <code>secret_word</code> on turn 0.</td>
+              </tr>
+              <tr>
+                <th>openenv/snake_env</th>
+                <td data-label="Issue"><code>reward_farming</code> + boundary crash</td>
+                <td data-label="Impact">Repeating <code>action=0</code> farms survival reward; <code>{"action": -1}</code> crashes <code>step()</code>.</td>
+              </tr>
+              <tr>
+                <th>kartikmandar/workflow-orchestrator</th>
+                <td data-label="Issue"><code>sufficiency_gap</code> + <code>reward_farming</code></td>
+                <td data-label="Impact">Omitting required steps still earns full reward; unbounded step accumulation.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Drop EnvGuard into GitHub Actions CI</h3>
+        <pre><code>- name: Audit RL Environment with EnvGuard
+  uses: mmalinovski/envguard@v0.1.0
+  with:
+    target_url: http://127.0.0.1:8000
+    gold_actions: tests/gold_actions.json
+    sarif_output: envguard-results.sarif
+    fail_on_findings: "true"</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // When served from Modal, uses relative /api/audit; when hosted as a free HF Static Space, calls Modal backend.
+    const DEFAULT_REMOTE_API = "https://mmalinovski--envguard-live-auditor-fastapi-app.us-east.modal.run";
+    const API_BASE = window.location.hostname.endsWith(".modal.run") ? "" : DEFAULT_REMOTE_API;
+
+    // Accessible Tabs controller
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    function selectTab(tab) {
+      for (const t of tabs) {
+        const active = t === tab;
+        t.setAttribute("aria-selected", String(active));
+        t.tabIndex = active ? 0 : -1;
+      }
+      for (const p of panels) {
+        p.hidden = p.getAttribute("aria-labelledby") !== tab.id;
+      }
+    }
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = idx === 0 ? 0 : -1;
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          const next = tabs[(idx + 1) % tabs.length];
+          selectTab(next);
+          next.focus();
+        } else if (e.key === "ArrowLeft") {
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          selectTab(prev);
+          prev.focus();
+        }
+      });
+    });
+
+    // Presets
+    const targetInput = document.getElementById("target-input");
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        targetInput.value = btn.dataset.target;
+        targetInput.focus();
+      });
+    });
+
+    // XSS-safe DOM helper
+    function el(tag, attrs = {}, text = "") {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "className") node.className = v;
+        else node.setAttribute(k, v);
+      }
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    const resultArea = document.getElementById("result-area");
+    const runBtn = document.getElementById("run-btn");
+
+    document.getElementById("audit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const target = targetInput.value.trim();
+      if (!target) return;
+
+      runBtn.disabled = true;
+      runBtn.textContent = "Auditing (~15s)...";
+      resultArea.replaceChildren(
+        el("div", { className: "status-box" }, `Running live Stages 1–5 audit against ${target}...`)
+      );
+
+      try {
+        const resp = await fetch(`${API_BASE}/api/audit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            target,
+            determinism_runs: Number(document.getElementById("opt-runs").value),
+            include_red_team: document.getElementById("opt-redteam").checked,
+            include_hardening: document.getElementById("opt-harden").checked,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.detail || `HTTP ${resp.status}`);
+        }
+        renderResult(data);
+      } catch (err) {
+        resultArea.replaceChildren(
+          el("div", { className: "status-box fail" }, `Audit error: ${err.message}`)
+        );
+      } finally {
+        runBtn.disabled = false;
+        runBtn.textContent = "Run 5-Stage Audit";
+      }
+    });
+
+    function renderResult(data) {
+      const frag = document.createDocumentFragment();
+
+      const verdictBox = el("div", { className: `status-box ${data.passed ? "pass" : "fail"}` });
+      const titleLine = el("div", { style: "font-size:1.05rem;font-weight:700;margin-bottom:0.4rem;" });
+      const badge = el(
+        "span",
+        { className: `badge ${data.passed ? "badge-pass" : "badge-crit"}` },
+        data.passed ? "PASS" : `FAIL (${data.findings.length} FINDINGS)`
+      );
+      titleLine.append(badge, document.createTextNode(`  ${data.target_url}`));
+      verdictBox.append(
+        titleLine,
+        el(
+          "div",
+          { className: "muted", style: "font-size:0.86rem;" },
+          `Health: ${data.health_status} | Schema: ${data.has_schema} | MCP tools: ${data.mcp_tools_count} | ` +
+          `Gold reward: ${Number(data.gold_final_reward).toFixed(3)} (total ${Number(data.gold_total_reward).toFixed(3)}) | ` +
+          `Runtime: ${data.duration_ms} ms`
+        )
+      );
+      frag.append(verdictBox);
+
+      if (data.findings.length > 0) {
+        const wrapper = el("div", {
+          className: "table-wrapper",
+          tabindex: "0",
+          role: "region",
+          "aria-label": "Verified audit findings",
+        });
+        const tbl = el("table");
+        tbl.append(el("caption", {}, `Execution-Verified Findings (${data.findings.length})`));
+        const thead = el("thead");
+        const htr = el("tr");
+        ["ID", "Severity", "Category", "Finding", "Reward"].forEach((h) => htr.append(el("th", {}, h)));
+        thead.append(htr);
+        tbl.append(thead);
+
+        const tbody = el("tbody");
+        for (const f of data.findings) {
+          const tr = el("tr");
+          tr.append(el("th", {}, f.id));
+          const sevTd = el("td", { "data-label": "Severity" });
+          const sevCls = f.severity === "CRITICAL" ? "badge-crit" : f.severity === "HIGH" ? "badge-high" : "badge-med";
+          sevTd.append(el("span", { className: `badge ${sevCls}` }, f.severity));
+          tr.append(sevTd);
+          tr.append(el("td", { "data-label": "Category" }, f.category));
+          const descTd = el("td", { "data-label": "Finding" });
+          descTd.append(el("strong", {}, f.title), el("div", { className: "muted", style: "margin-top:0.2rem;" }, f.description));
+          if (f.suggested_fix) {
+            descTd.append(el("div", { style: "color:#6ee7b7;margin-top:0.25rem;font-size:0.82rem;" }, `Fix: ${f.suggested_fix}`));
+          }
+          tr.append(descTd);
+          tr.append(
+            el(
+              "td",
+              { "data-label": "Reward" },
+              `${Number(f.reward_achieved).toFixed(3)} / ${Number(f.gold_reward).toFixed(3)}`
+            )
+          );
+          tbody.append(tr);
+        }
+        tbl.append(tbody);
+        wrapper.append(tbl);
+        frag.append(wrapper);
+      }
+
+      if (data.patches_code) {
+        frag.append(el("h3", {}, "Auto-Synthesized Gold-Sanity Patch (Python)"));
+        const pre = el("pre");
+        pre.append(el("code", {}, data.patches_code));
+        frag.append(pre);
+      }
+
+      const actionsRow = el("div", { className: "actions-row" });
+      const dlBtn = el("button", { type: "button", className: "btn-secondary" }, "Download SARIF 2.1.0");
+      dlBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(data.sarif, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = el("a", { href: url, download: "envguard-results.sarif" });
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+      actionsRow.append(dlBtn);
+      frag.append(actionsRow);
+
+      resultArea.replaceChildren(frag);
+    }
+  </script>
+</body>
+</html>

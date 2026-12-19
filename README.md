@@ -3,8 +3,11 @@
 **Adversarial Verifier Auditor, Sub-Millisecond CoW OpenEnv/MCP Compiler, and OTel-to-TRL Pipeline for Agentic RL.**
 
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions%20%2B%20SARIF%202.1-blue)](#github-actions-ci-gate)
+[![Live Demo](https://img.shields.io/badge/Live%20Auditor-Modal%20Web%20App-10b981)](https://mmalinovski--envguard-live-auditor-fastapi-app.us-east.modal.run)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+> **Try it live (zero install):** Audit any public OpenEnv/MCP Space in ~1 second at **[EnvGuard Live Auditor](https://mmalinovski--envguard-live-auditor-fastapi-app.us-east.modal.run)**
 
 Frontier AI post-training has shifted from static datasets to **RLVR (Reinforcement Learning with Verifiable Rewards)** over multi-step interactive environments (**OpenEnv** + **MCP**). If an environment leaks oracle answers, fails to reset cleanly, or rewards broken shortcuts, RL policies exploit the bug instead of learning the task—silently poisoning expensive GPU runs.
 
