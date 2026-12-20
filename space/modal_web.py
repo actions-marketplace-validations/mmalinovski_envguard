@@ -91,7 +91,7 @@ def fastapi_app() -> Any:
 
     from fastapi import FastAPI, HTTPException, Request
     from fastapi.middleware.cors import CORSMiddleware
-    from fastapi.responses import HTMLResponse
+    from fastapi.responses import HTMLResponse, Response
     from pydantic import BaseModel, Field, ValidationError
 
     from envguard.runner import run_live_audit
@@ -119,7 +119,34 @@ def fastapi_app() -> Any:
 
     @web.get("/health")
     async def health() -> dict[str, str]:
-        return {"status": "ok", "service": "envguard-live-auditor", "version": "0.1.2"}
+        return {"status": "ok", "service": "envguard-live-auditor", "version": "0.1.3"}
+
+    @web.get("/badge.svg")
+    async def badge_svg(status: str = "pass", findings: int = 0) -> Response:
+        is_pass = status.lower() == "pass" and findings == 0
+        right_text = "PASS (0 issues)" if is_pass else f"FAIL ({max(findings, 1)} issues)"
+        right_color = "#10B981" if is_pass else "#EF4444"
+        left_w = 78
+        right_w = 104 if is_pass else 112
+        total_w = left_w + right_w
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="20" '
+            f'role="img" aria-label="EnvGuard: {right_text}">'
+            f'<clipPath id="r"><rect width="{total_w}" height="20" rx="3" fill="#fff"/></clipPath>'
+            f'<g clip-path="url(#r)">'
+            f'<rect width="{left_w}" height="20" fill="#0F172A"/>'
+            f'<rect x="{left_w}" width="{right_w}" height="20" fill="{right_color}"/>'
+            f"</g>"
+            f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,sans-serif" font-size="11">'
+            f'<text x="{left_w / 2:.1f}" y="14">EnvGuard</text>'
+            f'<text x="{left_w + right_w / 2:.1f}" y="14" font-weight="700">{right_text}</text>'
+            f"</g></svg>"
+        )
+        return Response(
+            content=svg,
+            media_type="image/svg+xml",
+            headers={"Cache-Control": "public, max-age=300"},
+        )
 
     @web.post("/api/audit")
     async def audit_endpoint(request: Request) -> dict[str, Any]:

@@ -16,7 +16,11 @@ from rich.console import Console
 from rich.table import Table
 
 from envguard.adapter import OpenEnvAdapter, probe_environment
-from envguard.auditors import audit_workspace_isolation
+from envguard.auditors import (
+    audit_live_mcp_server,
+    audit_mcp_manifest_file,
+    audit_workspace_isolation,
+)
 from envguard.compiler import CompiledGymRuntime, create_compiled_app, load_spec_file
 from envguard.live import discover_hf_spaces, synthesize_actions_from_probe
 from envguard.models import EnvAction, TrajectoryCassette
@@ -253,6 +257,36 @@ def audit_static(
 ) -> None:
     """Run Stage 2 static isolation audit (Dockerfile, verifier AST, exposed oracle files)."""
     report = audit_workspace_isolation(directory)
+    render_report(report, console=console)
+    if output is not None:
+        save_report(report, output)
+        console.print(f"[dim]Saved JSON report to {output}[/dim]")
+    if sarif is not None:
+        save_sarif(report, sarif)
+        console.print(f"[dim]Saved SARIF report to {sarif}[/dim]")
+    raise typer.Exit(code=0 if report.passed else 1)
+
+
+@app.command("audit-mcp")
+def audit_mcp(
+    target: Annotated[
+        str,
+        typer.Argument(help="Live MCP server URL (https://.../mcp) or local MCP manifest JSON file"),
+    ],
+    output: Annotated[
+        Path | None,
+        typer.Option("--output", "-o", help="Optional path to save JSON report"),
+    ] = None,
+    sarif: Annotated[
+        Path | None,
+        typer.Option("--sarif", help="Optional path to save SARIF 2.1.0 report"),
+    ] = None,
+) -> None:
+    """Audit a live MCP server or tools/list JSON manifest for tool poisoning, shadowing, and injection sinks."""
+    if target.startswith(("http://", "https://")):
+        report = asyncio.run(audit_live_mcp_server(target))
+    else:
+        report = audit_mcp_manifest_file(Path(target))
     render_report(report, console=console)
     if output is not None:
         save_report(report, output)

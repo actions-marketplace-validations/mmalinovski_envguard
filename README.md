@@ -117,6 +117,10 @@ uv run envguard sweep --community --limit 50 -o reports/ecosystem
 # 3. Static Stage 2 Dockerfile & Python verifier AST isolation audit
 uv run envguard audit-static /path/to/your-openenv-repo
 
+# 3b. Enterprise MCP Server Security Audit (tool poisoning, shadowing, sinks, spoofed annotations)
+uv run envguard audit-mcp examples/mcp/poisoned_mcp_manifest.json --sarif reports/mcp.sarif
+uv run envguard audit-mcp https://your-mcp-server.example.com/mcp
+
 # 4. Phase 2: Compile an OpenAPI 3.1 spec -> stateful CoW OpenEnv+MCP gym & benchmark
 uv run envguard bench-cow examples/specs/saas_billing_openapi.json -n 1000
 uv run envguard compile examples/specs/saas_billing_openapi.json --audit --serve --port 8080

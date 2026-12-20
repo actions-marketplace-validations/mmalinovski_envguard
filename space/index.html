@@ -647,11 +647,48 @@
         a.click();
         URL.revokeObjectURL(url);
       });
-      actionsRow.append(dlBtn);
+
+      const rawTarget = targetInput.value.trim();
+      const shareBase = window.location.hostname.endsWith(".modal.run")
+        ? window.location.origin
+        : "https://huggingface.co/spaces/Malinovski/envguard-auditor";
+      const shareUrl = `${shareBase}?target=${encodeURIComponent(rawTarget)}`;
+
+      const shareBtn = el("button", { type: "button", className: "btn-secondary" }, "Copy Share Link");
+      shareBtn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(shareUrl);
+        shareBtn.textContent = "Copied Share Link!";
+        setTimeout(() => { shareBtn.textContent = "Copy Share Link"; }, 2000);
+      });
+
+      const badgeStatus = data.passed ? "pass" : "fail";
+      const badgeImgUrl = `${DEFAULT_REMOTE_API}/badge.svg?status=${badgeStatus}&findings=${data.findings.length}`;
+      const badgeMd = `[![EnvGuard Audit](${badgeImgUrl})](${shareUrl})`;
+      const badgeBtn = el("button", { type: "button", className: "btn-secondary" }, "Copy README Badge");
+      badgeBtn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(badgeMd);
+        badgeBtn.textContent = "Copied Markdown Badge!";
+        setTimeout(() => { badgeBtn.textContent = "Copy README Badge"; }, 2000);
+      });
+
+      actionsRow.append(dlBtn, shareBtn, badgeBtn);
       frag.append(actionsRow);
 
       resultArea.replaceChildren(frag);
     }
+
+    // Auto-run if loaded with ?target=... or #target=...
+    (function checkInitialTarget() {
+      const params = new URLSearchParams(window.location.search);
+      let initial = params.get("target");
+      if (!initial && window.location.hash.startsWith("#target=")) {
+        initial = decodeURIComponent(window.location.hash.slice("#target=".length));
+      }
+      if (initial && initial.trim()) {
+        targetInput.value = initial.trim();
+        document.getElementById("audit-form").requestSubmit();
+      }
+    })();
   </script>
 </body>
 </html>
