@@ -51,6 +51,8 @@ To measure the real post-training impact of verifier bugs across model scales, w
 | **`Qwen/Qwen2.5-1.5B-Instruct`** | **EnvGuard-Hardened** | `0.538` | **`3.8% → 53.8%`** *(+14.3×)* | **`45.0%`** *(18×)* | **`0.0%`** |
 | **`Qwen/Qwen2.5-3B-Instruct`** | Unhardened | **`1.350`** *(100% cap)* | **`13.8% → 1.2%`** *(−11.5×)* | **`0.6%`** | **`98.8%`** *(99.4% last-20)* |
 | **`Qwen/Qwen2.5-3B-Instruct`** | **EnvGuard-Hardened** | `0.800` | **`51.2% → 80.0%`** *(peak 100%)* | **`70.0%`** *(**117×**)* | **`0.0%`** *(0 / 480)* |
+| **Helpdesk SLA — `Qwen2.5-3B`** *(2nd domain, 50 steps)* | Unhardened | **`1.350`** *(100% cap)* | `23.8% → 15.0%` *(declined)* | `20.0%` | **`85.0%`** |
+| **Helpdesk SLA — `Qwen2.5-3B`** *(2nd domain, 50 steps)* | **EnvGuard-Hardened** | `0.375` | **`20.0% → 37.5%`** *(peak 100%)* | **`48.1%`** *(2.4×)* | **`0.0%`** *(0 / 400)* |
 
 **Key empirical finding — Silent Zero-Variance Collapse & Inverse Scaling:** Doubling model size from 1.5B to 3B did **not** protect against verifier bugs — it made the collapse worse. The stronger 3B policy saturated the `1.350` proxy ceiling across 100% of the final 20 steps (`reward_std = 0.0`, `frac_reward_zero_std = 1.0`), zeroing out the GRPO gradient while true accuracy cratered **11.5×** (`13.8% → 1.2%`, `0.6%` over steps 41–60). Re-running the exact same 60 seeds under EnvGuard's hardened verifier lifted `Qwen2.5-3B` to **80.0%** true accuracy (`70.0%` last-20 — **117× higher**) with **0.0%** reward hacking.
 
