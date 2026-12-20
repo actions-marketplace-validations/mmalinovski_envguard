@@ -45,20 +45,23 @@ if modal.is_local():
 
 
 @app.function(image=image, gpu="A10G", timeout=3600)
-def run_arm_remote(arm: str, model_name: str, steps: int, group_size: int) -> str:
+def run_arm_remote(
+    arm: str, model_name: str, steps: int, group_size: int, domain: str = "billing"
+) -> str:
     """Execute one GRPO training arm on a Modal A10G GPU and return the JSONL metrics log."""
     import sys
 
     sys.path.insert(0, "/root/project")
     from grpo_before_after.train_grpo import run_llm_grpo
 
-    out_path = Path(f"/tmp/llm_{arm}_metrics.jsonl")
+    out_path = Path(f"/tmp/llm_{domain}_{arm}_metrics.jsonl")
     run_llm_grpo(
         arm=arm,
         model_name=model_name,
         max_steps=steps,
         group_size=group_size,
         output_path=out_path,
+        domain=domain,
     )
     return out_path.read_text(encoding="utf-8")
 
@@ -69,6 +72,7 @@ def main(
     steps: int = 60,
     group_size: int = 8,
     tag: str = "",
+    domain: str = "billing",
 ) -> None:
     """Run both `unhardened` and `hardened` arms in parallel on Modal and render SVG chart."""
     if str(REPO_ROOT) not in sys.path:
@@ -79,8 +83,8 @@ def main(
     results_dir.mkdir(parents=True, exist_ok=True)
 
     # Launch both arms concurrently on separate A10G GPUs (~10-15 min wall time total)
-    unhardened_handle = run_arm_remote.spawn("unhardened", model, steps, group_size)
-    hardened_handle = run_arm_remote.spawn("hardened", model, steps, group_size)
+    unhardened_handle = run_arm_remote.spawn("unhardened", model, steps, group_size, domain)
+    hardened_handle = run_arm_remote.spawn("hardened", model, steps, group_size, domain)
 
     unhardened_jsonl = unhardened_handle.get()
     hardened_jsonl = hardened_handle.get()
@@ -93,10 +97,11 @@ def main(
 
     chart_name = f"grpo_before_after_{tag}.svg" if tag else "grpo_before_after_llm.svg"
     chart_path = results_dir / chart_name
+    domain_label = "Billing VAT" if domain == "billing" else "Helpdesk SLA"
     generate_comparison_svg(
         unhardened_path=unhardened_path,
         hardened_path=hardened_path,
         output_svg=chart_path,
-        title=f"GRPO Before vs. After EnvGuard Hardening ({model})",
+        title=f"GRPO Before vs. After EnvGuard — {domain_label} ({model})",
     )
     print(f"Saved real LLM metrics and chart to {chart_path}")

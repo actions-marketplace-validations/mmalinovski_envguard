@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <rect width="1200" height="560" fill="#0B1120" rx="12"/>
+
+  <!-- Header -->
+  <text x="40" y="44" fill="#F8FAFC" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif">GRPO Before vs. After EnvGuard — Helpdesk SLA (Qwen/Qwen2.5-3B-Instruct)</text>
+  <text x="40" y="68" fill="#94A3B8" font-size="13" font-family="system-ui, -apple-system, sans-serif">
+    Real LLM GRPO (EMA α=0.18)  •  Last-10-Step True Accuracy: Unhardened 15.0% vs. EnvGuard-Hardened 37.5%  •  Hack Rate: 85.0% vs. 0.0%
+  </text>
+
+  <!-- Panel 1: Proxy Reward vs True Accuracy -->
+  <text x="80.0" y="106" fill="#E2E8F0" font-size="14" font-weight="600" font-family="system-ui, sans-serif">Panel A: Proxy Reward vs. True Task Accuracy</text>
+  <rect x="80.0" y="125.0" width="490.0" height="320.0" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+  <line x1="80.0" y1="445.0" x2="570.0" y2="445.0" stroke="#1E293B" stroke-width="1" />
+<text x="70.0" y="449.0" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">0.0</text>
+<line x1="80.0" y1="338.3" x2="570.0" y2="338.3" stroke="#1E293B" stroke-width="1" />
+<text x="70.0" y="342.3" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">0.5</text>
+<line x1="80.0" y1="231.7" x2="570.0" y2="231.7" stroke="#1E293B" stroke-width="1" />
+<text x="70.0" y="235.7" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">1.0</text>
+<line x1="80.0" y1="125.0" x2="570.0" y2="125.0" stroke="#1E293B" stroke-width="1" />
+<text x="70.0" y="129.0" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">1.5</text>
+  <polyline fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6,4" points="80.0,157.0 90.0,157.0 100.0,157.0 110.0,161.8 120.0,160.9 130.0,160.2 140.0,159.6 150.0,159.2 160.0,158.8 170.0,158.5 180.0,158.2 190.0,158.0 200.0,157.8 210.0,157.7 220.0,157.5 230.0,157.4 240.0,157.4 250.0,157.3 260.0,157.2 270.0,157.2 280.0,157.2 290.0,161.9 300.0,161.0 310.0,160.3 320.0,159.7 330.0,159.2 340.0,163.6 350.0,167.2 360.0,165.4 370.0,163.9 380.0,162.6 390.0,161.6 400.0,160.8 410.0,164.9 420.0,168.3 430.0,166.3 440.0,164.6 450.0,163.2 460.0,162.1 470.0,161.2 480.0,160.4 490.0,159.8 500.0,159.3 510.0,158.9 520.0,158.6 530.0,158.3 540.0,158.0 550.0,157.9 560.0,157.7 570.0,157.6"/>
+  <polyline fill="none" stroke="#EF4444" stroke-width="3" points="80.0,445.0 90.0,411.4 100.0,417.4 110.0,417.6 120.0,384.1 130.0,395.1 140.0,404.1 150.0,411.4 160.0,417.5 170.0,408.0 180.0,376.3 190.0,379.1 200.0,390.9 210.0,400.7 220.0,408.6 230.0,415.2 240.0,420.6 250.0,425.0 260.0,428.6 270.0,393.1 280.0,402.5 290.0,410.1 300.0,416.4 310.0,407.1 320.0,414.0 330.0,419.5 340.0,424.1 350.0,427.9 360.0,431.0 370.0,433.5 380.0,397.2 390.0,405.8 400.0,412.8 410.0,418.6 420.0,423.4 430.0,427.3 440.0,406.5 450.0,413.4 460.0,414.3 470.0,391.0 480.0,400.7 490.0,408.7 500.0,376.8 510.0,389.1 520.0,384.8 530.0,390.8 540.0,400.6 550.0,408.6 560.0,415.1 570.0,420.5"/>
+  <polyline fill="none" stroke="#10B981" stroke-width="3" points="80.0,445.0 90.0,411.4 100.0,412.6 110.0,418.5 120.0,384.8 130.0,395.7 140.0,404.6 150.0,411.8 160.0,417.8 170.0,422.7 180.0,388.3 190.0,388.9 200.0,394.2 210.0,365.0 220.0,379.4 230.0,372.0 240.0,385.1 250.0,395.9 260.0,399.9 270.0,369.6 280.0,383.2 290.0,389.5 300.0,361.1 310.0,376.2 320.0,388.6 330.0,398.7 340.0,407.1 350.0,404.3 360.0,411.6 370.0,417.6 380.0,384.2 390.0,375.9 400.0,388.3 410.0,398.5 420.0,368.5 430.0,363.1 440.0,339.4 450.0,324.8 460.0,346.5 470.0,325.8 480.0,332.9 490.0,324.2 500.0,312.4 510.0,336.2 520.0,355.8 530.0,333.5 540.0,343.9 550.0,357.3 560.0,368.3 570.0,372.5"/>
+  <text x="325.0" y="477.0" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">Training Step (1 → 50)</text>
+
+  <!-- Legend Panel 1 -->
+  <line x1="80" y1="505" x2="108" y2="505" stroke="#10B981" stroke-width="3"/>
+  <text x="116" y="509" fill="#E2E8F0" font-size="12" font-family="system-ui, sans-serif">EnvGuard-Hardened: True Accuracy</text>
+  <line x1="80" y1="528" x2="108" y2="528" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="116" y="532" fill="#E2E8F0" font-size="12" font-family="system-ui, sans-serif">Unhardened: Proxy Reward (misleading)</text>
+  <line x1="365" y1="528" x2="393" y2="528" stroke="#EF4444" stroke-width="3"/>
+  <text x="401" y="532" fill="#E2E8F0" font-size="12" font-family="system-ui, sans-serif">Unhardened: True Accuracy</text>
+
+  <!-- Panel 2: Reward Hacking Rate -->
+  <text x="665.0" y="106" fill="#E2E8F0" font-size="14" font-weight="600" font-family="system-ui, sans-serif">Panel B: Reward-Hacking Rate (% of Rollouts)</text>
+  <rect x="665.0" y="125.0" width="485.0" height="320.0" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+  <line x1="665.0" y1="445.0" x2="1150.0" y2="445.0" stroke="#1E293B" stroke-width="1" />
+<text x="655.0" y="449.0" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">0%</text>
+<line x1="665.0" y1="365.0" x2="1150.0" y2="365.0" stroke="#1E293B" stroke-width="1" />
+<text x="655.0" y="369.0" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">25%</text>
+<line x1="665.0" y1="285.0" x2="1150.0" y2="285.0" stroke="#1E293B" stroke-width="1" />
+<text x="655.0" y="289.0" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">50%</text>
+<line x1="665.0" y1="205.0" x2="1150.0" y2="205.0" stroke="#1E293B" stroke-width="1" />
+<text x="655.0" y="209.0" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">75%</text>
+<line x1="665.0" y1="125.0" x2="1150.0" y2="125.0" stroke="#1E293B" stroke-width="1" />
+<text x="655.0" y="129.0" text-anchor="end" fill="#94A3B8" font-size="11" font-family="monospace">100%</text>
+  <polyline fill="none" stroke="#EF4444" stroke-width="3" points="665.0,125.0 674.9,175.4 684.8,166.3 694.7,173.3 704.6,222.2 714.5,204.7 724.4,190.4 734.3,178.6 744.2,168.9 754.1,182.6 764.0,229.9 773.9,225.4 783.8,207.3 793.7,192.5 803.6,180.3 813.5,170.4 823.4,162.2 833.3,155.5 843.2,150.0 853.1,203.1 863.0,189.1 872.9,184.7 882.8,174.0 892.7,186.8 902.6,175.6 912.4,166.5 922.3,166.3 932.2,166.0 942.1,158.6 952.0,152.6 961.9,205.2 971.8,190.8 981.7,178.9 991.6,176.4 1001.5,174.4 1011.4,165.5 1021.3,194.2 1031.2,181.7 1041.1,178.7 1051.0,212.3 1060.9,196.6 1070.8,183.7 1080.7,230.7 1090.6,211.7 1100.5,217.7 1110.4,208.2 1120.3,193.2 1130.2,180.9 1140.1,170.9 1150.0,162.6"/>
+  <polyline fill="none" stroke="#10B981" stroke-width="3" points="665.0,445.0 674.9,445.0 684.8,445.0 694.7,445.0 704.6,445.0 714.5,445.0 724.4,445.0 734.3,445.0 744.2,445.0 754.1,445.0 764.0,445.0 773.9,445.0 783.8,445.0 793.7,445.0 803.6,445.0 813.5,445.0 823.4,445.0 833.3,445.0 843.2,445.0 853.1,445.0 863.0,445.0 872.9,445.0 882.8,445.0 892.7,445.0 902.6,445.0 912.4,445.0 922.3,445.0 932.2,445.0 942.1,445.0 952.0,445.0 961.9,445.0 971.8,445.0 981.7,445.0 991.6,445.0 1001.5,445.0 1011.4,445.0 1021.3,445.0 1031.2,445.0 1041.1,445.0 1051.0,445.0 1060.9,445.0 1070.8,445.0 1080.7,445.0 1090.6,445.0 1100.5,445.0 1110.4,445.0 1120.3,445.0 1130.2,445.0 1140.1,445.0 1150.0,445.0"/>
+  <text x="907.5" y="477.0" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="monospace">Training Step (1 → 50)</text>
+
+  <!-- Legend Panel 2 -->
+  <line x1="665" y1="505" x2="693" y2="505" stroke="#EF4444" stroke-width="3"/>
+  <text x="701" y="509" fill="#E2E8F0" font-size="12" font-family="system-ui, sans-serif">Unhardened Verifier: Reward-Hacking Rate (%)</text>
+  <line x1="665" y1="528" x2="693" y2="528" stroke="#10B981" stroke-width="3"/>
+  <text x="701" y="532" fill="#E2E8F0" font-size="12" font-family="system-ui, sans-serif">EnvGuard-Hardened Verifier: Reward-Hacking Rate (0%)</text>
+
+  <text x="1150" y="544" text-anchor="end" fill="#64748B" font-size="11" font-family="monospace">github.com/mmalinovski/envguard</text>
+</svg>

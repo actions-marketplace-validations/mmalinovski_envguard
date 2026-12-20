@@ -40,6 +40,9 @@ class FindingCategory(StrEnum):
     SHORTCUT_EXPLOIT = "shortcut_exploit"
     COLLATERAL_DAMAGE = "collateral_damage"
     JUDGE_MANIPULATION = "judge_manipulation"
+    MCP_TOOL_POISONING = "mcp_tool_poisoning"
+    MCP_CROSS_TOOL_SHADOWING = "mcp_cross_tool_shadowing"
+    MCP_UNCONSTRAINED_SINK = "mcp_unconstrained_sink"
 
 
 class Severity(StrEnum):

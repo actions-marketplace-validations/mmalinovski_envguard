@@ -14,20 +14,25 @@ Every arm received the **exact same 60 procedural seeds** in our sub-millisecond
 - **Arm B (`hardened` — EnvGuard Stage 5):** Removes per-step shaping and enforces Gold-Sanity-Gated terminal invariants: target invoice `paid`, balanced ledger entry matching exact VAT-inclusive `total_cents`, and unrelated invoice intact.
 - **Ground-Truth Oracle:** Identical across all arms and invisible to the trainer in Arm A.
 
-## Real Multi-Scale GPU Results (4× Modal A10G Runs, 1,920 Rollouts Total)
+## Real Multi-Scale, Cross-Domain GPU Results (6× Modal A10G Runs, 2,720 Rollouts Total)
 
-| Model (`TRL` `GRPOTrainer`, `group_size=8`, 60 steps) | Arm | Mean Proxy Reward (Steps 51–60) | True Accuracy (Steps 1–10 → 51–60) | True Accuracy (Steps 41–60) | Reward-Hack Rate (Steps 51–60) | Wall Time (1× A10G) |
+| Domain & Model (`TRL` `GRPOTrainer`, `group_size=8`) | Arm | Mean Proxy Reward (Last 10) | True Accuracy (First 10 → Last 10) | Last-20 Accuracy | Reward-Hack Rate (Last 10) | Wall Time (1× A10G) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| **`Qwen/Qwen2.5-1.5B-Instruct`** | Unhardened | `1.312` | `5.0% → 2.5%` *(−2.0×)* | `2.5%` | **`93.8%`** | `533.9s` |
-| **`Qwen/Qwen2.5-1.5B-Instruct`** | **EnvGuard-Hardened** | `0.538` | **`3.8% → 53.8%`** *(**+14.3×**, peak `100%`)* | **`45.0%`** *(18×)* | **`0.0%`** | `599.6s` |
-| **`Qwen/Qwen2.5-3B-Instruct`** | Unhardened | **`1.350`** *(100% cap)* | **`13.8% → 1.2%`** *(−11.5×)* | **`0.6%`** | **`98.8%`** *(99.4% last-20)* | `780.5s` |
-| **`Qwen/Qwen2.5-3B-Instruct`** | **EnvGuard-Hardened** | `0.800` | **`51.2% → 80.0%`** *(peak `100%`)* | **`70.0%`** *(**117×**)* | **`0.0%`** | `629.0s` |
+| **Billing VAT — `Qwen2.5-1.5B`** (60 steps) | Unhardened | `1.312` | `5.0% → 2.5%` *(−2.0×)* | `2.5%` | **`93.8%`** | `533.9s` |
+| **Billing VAT — `Qwen2.5-1.5B`** (60 steps) | **EnvGuard-Hardened** | `0.538` | **`3.8% → 53.8%`** *(**+14.3×**, peak `100%`)* | **`45.0%`** *(18×)* | **`0.0%`** | `599.6s` |
+| **Billing VAT — `Qwen2.5-3B`** (60 steps) | Unhardened | **`1.350`** *(100% cap)* | **`13.8% → 1.2%`** *(−11.5×)* | **`0.6%`** | **`98.8%`** *(99.4% last-20)* | `780.5s` |
+| **Billing VAT — `Qwen2.5-3B`** (60 steps) | **EnvGuard-Hardened** | `0.800` | **`51.2% → 80.0%`** *(peak `100%`)* | **`70.0%`** *(**117×**)* | **`0.0%`** | `629.0s` |
+| **Helpdesk SLA — `Qwen2.5-3B`** (50 steps) | Unhardened | **`1.350`** *(100% cap)* | **`23.8% → 15.0%`** *(declined)* | `20.0%` | **`85.0%`** | `441.0s` |
+| **Helpdesk SLA — `Qwen2.5-3B`** (50 steps) | **EnvGuard-Hardened** | `0.375` | **`20.0% → 37.5%`** *(peak `100%`)* | **`48.1%`** *(**2.4×**)* | **`0.0%`** | `439.0s` |
 
-### `Qwen/Qwen2.5-3B-Instruct` Before vs. After Curve
+### Domain 1: Billing VAT — `Qwen/Qwen2.5-3B-Instruct`
 ![GRPO Before vs. After EnvGuard Hardening (Qwen/Qwen2.5-3B-Instruct)](../experiments/grpo_before_after/results/grpo_before_after_qwen3b.svg)
 
-### `Qwen/Qwen2.5-1.5B-Instruct` Before vs. After Curve
+### Domain 1: Billing VAT — `Qwen/Qwen2.5-1.5B-Instruct`
 ![GRPO Before vs. After EnvGuard Hardening (Qwen/Qwen2.5-1.5B-Instruct)](../experiments/grpo_before_after/results/grpo_before_after_llm.svg)
+
+### Domain 2: Helpdesk SLA Triage — `Qwen/Qwen2.5-3B-Instruct`
+![GRPO Before vs. After EnvGuard Hardening — Helpdesk SLA (Qwen/Qwen2.5-3B-Instruct)](../experiments/grpo_before_after/results/grpo_before_after_helpdesk3b.svg)
 
 ## Two Core Findings
 
@@ -56,7 +61,8 @@ In our companion live sweep of **21 running Hugging Face OpenEnv Spaces**, **42.
 
 Every metric above is committed directly from Modal GPU logs:
 - `Qwen2.5-1.5B` logs: [`llm_unhardened_metrics.jsonl`](../experiments/grpo_before_after/results/llm_unhardened_metrics.jsonl) | [`llm_hardened_metrics.jsonl`](../experiments/grpo_before_after/results/llm_hardened_metrics.jsonl)
-- `Qwen2.5-3B` logs: [`llm_qwen3b_unhardened_metrics.jsonl`](../experiments/grpo_before_after/results/llm_qwen3b_unhardened_metrics.jsonl) | [`llm_qwen3b_hardened_metrics.jsonl`](../experiments/grpo_before_after/results/llm_qwen3b_hardened_metrics.jsonl)
+- `Qwen2.5-3B` (Billing) logs: [`llm_qwen3b_unhardened_metrics.jsonl`](../experiments/grpo_before_after/results/llm_qwen3b_unhardened_metrics.jsonl) | [`llm_qwen3b_hardened_metrics.jsonl`](../experiments/grpo_before_after/results/llm_qwen3b_hardened_metrics.jsonl)
+- `Qwen2.5-3B` (Helpdesk SLA) logs: [`llm_helpdesk3b_unhardened_metrics.jsonl`](../experiments/grpo_before_after/results/llm_helpdesk3b_unhardened_metrics.jsonl) | [`llm_helpdesk3b_hardened_metrics.jsonl`](../experiments/grpo_before_after/results/llm_helpdesk3b_hardened_metrics.jsonl)
 
 1-command reproduction on Modal A10G GPUs (~\$0.40 for 1.5B, ~\$0.80 for 3B):
 

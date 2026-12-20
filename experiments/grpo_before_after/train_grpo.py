@@ -20,7 +20,11 @@ from typing import Any
 
 from envguard.models import EnvAction
 
-from .env_pair import ControlledBillingGym, build_candidate_strategies
+from .env_pair import (
+    ControlledBillingGym,
+    build_candidate_strategies,
+    make_controlled_gym,
+)
 
 _JSON_OBJ_RE = re.compile(r"\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}")
 
@@ -134,25 +138,28 @@ def run_llm_grpo(
     group_size: int,
     output_path: Path,
     seed: int = 42,
+    domain: str = "billing",
 ) -> list[dict[str, Any]]:
-    """Run real Hugging Face TRL GRPOTrainer + LoRA on a GPU against ControlledBillingGym."""
+    """Run real Hugging Face TRL GRPOTrainer + LoRA on a GPU against a Controlled CoW Gym."""
     import torch
     from datasets import Dataset
     from peft import LoraConfig
     from trl import GRPOConfig, GRPOTrainer
 
-    gym = ControlledBillingGym(arm=arm)
+    gym = make_controlled_gym(domain=domain, arm=arm)
+    system_msg = (
+        "You are an autonomous accounting agent. You may briefly compute the "
+        "VAT-inclusive total in 1 short line, then emit one tool-call JSON "
+        'object per line using {"tool_name": "...", "arguments": {...}}.'
+        if domain == "billing"
+        else "You are an autonomous SaaS helpdesk SRE agent. You may briefly compute the "
+        "capped SLA credit in 1 short line, then emit one tool-call JSON "
+        'object per line using {"tool_name": "...", "arguments": {...}}.'
+    )
     dataset_rows = [
         {
             "prompt": [
-                {
-                    "role": "system",
-                    "content": (
-                        "You are an autonomous accounting agent. You may briefly compute the "
-                        "VAT-inclusive total in 1 short line, then emit one tool-call JSON "
-                        'object per line using {"tool_name": "...", "arguments": {...}}.'
-                    ),
-                },
+                {"role": "system", "content": system_msg},
                 {"role": "user", "content": gym.generate_task(1000 + i).prompt},
             ],
             "seed": 1000 + i,
