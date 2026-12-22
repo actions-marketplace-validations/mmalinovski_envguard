@@ -94,6 +94,7 @@ def fastapi_app() -> Any:
     from fastapi.responses import HTMLResponse, Response
     from pydantic import BaseModel, Field, ValidationError
 
+    from envguard.auditors.mcp_security import audit_live_mcp_server, audit_mcp_tools
     from envguard.runner import run_live_audit
     from envguard.sarif import report_to_sarif
 
@@ -112,6 +113,10 @@ def fastapi_app() -> Any:
         include_red_team: bool = True
         include_hardening: bool = True
 
+    class McpAuditRequest(BaseModel):
+        url: str = Field(default="", max_length=256)
+        manifest_json: str = Field(default="", max_length=200_000)
+
     @web.get("/", response_class=HTMLResponse)
     async def index() -> str:
         html_path = Path("/root/project/index.html")
@@ -119,7 +124,7 @@ def fastapi_app() -> Any:
 
     @web.get("/health")
     async def health() -> dict[str, str]:
-        return {"status": "ok", "service": "envguard-live-auditor", "version": "0.1.3"}
+        return {"status": "ok", "service": "envguard-live-auditor", "version": "0.1.4"}
 
     @web.get("/badge.svg")
     async def badge_svg(status: str = "pass", findings: int = 0) -> Response:
@@ -211,6 +216,93 @@ def fastapi_app() -> Any:
                 for f in report.findings
             ],
             "patches_code": patches_code,
+            "sarif": sarif_obj,
+        }
+
+    @web.post("/api/audit-mcp")
+    async def audit_mcp_endpoint(request: Request) -> dict[str, Any]:
+        import json
+
+        try:
+            payload = await request.json()
+            req = McpAuditRequest.model_validate(payload)
+        except (ValueError, ValidationError) as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid request body: {exc}") from exc
+
+        url_in = req.url.strip()
+        manifest_in = req.manifest_json.strip()
+        if not url_in and not manifest_in:
+            raise HTTPException(
+                status_code=400,
+                detail="Provide either a public MCP server URL or a tools/list JSON manifest.",
+            )
+
+        tools_scanned = 0
+        if manifest_in:
+            try:
+                parsed = json.loads(manifest_in)
+            except json.JSONDecodeError as exc:
+                raise HTTPException(status_code=400, detail=f"Invalid JSON manifest: {exc}") from exc
+            if isinstance(parsed, list):
+                tools = [t for t in parsed if isinstance(t, dict)]
+            elif isinstance(parsed, dict) and isinstance(parsed.get("tools"), list):
+                tools = [t for t in parsed["tools"] if isinstance(t, dict)]
+            elif (
+                isinstance(parsed, dict)
+                and isinstance(parsed.get("result"), dict)
+                and isinstance(parsed["result"].get("tools"), list)
+            ):
+                tools = [t for t in parsed["result"]["tools"] if isinstance(t, dict)]
+            else:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Manifest JSON must be a list of tools or an object containing `tools`.",
+                )
+            tools_scanned = len(tools)
+            report = audit_mcp_tools(tools, target="inline://mcp-manifest.json")
+        else:
+            try:
+                target_url = _normalize_and_validate_target(url_in)
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            try:
+                report = await audit_live_mcp_server(target_url, timeout_s=15.0)
+            except Exception as exc:
+                raise HTTPException(
+                    status_code=502,
+                    detail=f"MCP audit failed against {target_url}: {exc}",
+                ) from exc
+
+        sarif_obj = report_to_sarif(report)
+        total_ms = sum(c.duration_ms for c in report.checks)
+        return {
+            "passed": report.passed,
+            "target_url": report.target_url,
+            "tools_scanned": tools_scanned,
+            "critical_count": report.critical_count,
+            "high_count": report.high_count,
+            "duration_ms": round(total_ms, 2),
+            "checks": [
+                {
+                    "auditor": c.auditor,
+                    "passed": c.passed,
+                    "duration_ms": c.duration_ms,
+                    "findings_count": c.findings_count,
+                    "details": c.details,
+                }
+                for c in report.checks
+            ],
+            "findings": [
+                {
+                    "id": f.id,
+                    "severity": f.severity.value.upper(),
+                    "category": f.category.value,
+                    "title": f.title,
+                    "description": f.description,
+                    "suggested_fix": f.suggested_fix,
+                }
+                for f in report.findings
+            ],
             "sarif": sarif_obj,
         }
 

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070D19"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="url(#accent)"/>
+
+  <!-- Subtle grid lines -->
+  <line x1="0" y1="360" x2="1280" y2="360" stroke="#1E293B" stroke-width="1"/>
+  <line x1="0" y1="560" x2="1280" y2="560" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Eyebrow -->
+  <text x="72" y="102" fill="#10B981" font-size="18" font-weight="700" letter-spacing="2.2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">AGENTIC RL INFRASTRUCTURE  •  OPENENV &amp; MCP SECURITY</text>
+
+  <!-- Title -->
+  <text x="72" y="190" fill="#F8FAFC" font-size="78" font-weight="800" letter-spacing="-1.5" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">EnvGuard</text>
+
+  <!-- Tagline -->
+  <text x="72" y="250" fill="#CBD5E1" font-size="27" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">Adversarial verifier auditor, 270k/s CoW gym compiler,</text>
+  <text x="72" y="288" fill="#CBD5E1" font-size="27" font-weight="400" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">and Enterprise MCP security scanner with SARIF 2.1.0 CI gating.</text>
+
+  <!-- 4 Metric Cards -->
+  <!-- Card 1 -->
+  <rect x="72" y="392" width="266" height="136" rx="12" fill="#0B1325" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="96" y="452" fill="#EF4444" font-size="44" font-weight="800" font-family="ui-monospace, Menlo, monospace">42.9%</text>
+  <text x="96" y="484" fill="#E2E8F0" font-size="16" font-weight="600" font-family="system-ui, sans-serif">Live OpenEnv Spaces failed</text>
+  <text x="96" y="508" fill="#94A3B8" font-size="14" font-family="system-ui, sans-serif">9 of 21 Spaces audited ($0)</text>
+
+  <!-- Card 2 -->
+  <rect x="362" y="392" width="266" height="136" rx="12" fill="#0B1325" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="386" y="452" fill="#10B981" font-size="44" font-weight="800" font-family="ui-monospace, Menlo, monospace">117×</text>
+  <text x="386" y="484" fill="#E2E8F0" font-size="16" font-weight="600" font-family="system-ui, sans-serif">Qwen2.5-3B GRPO gap</text>
+  <text x="386" y="508" fill="#94A3B8" font-size="14" font-family="system-ui, sans-serif">70.0% vs 0.6% true accuracy</text>
+
+  <!-- Card 3 -->
+  <rect x="652" y="392" width="266" height="136" rx="12" fill="#0B1325" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="676" y="452" fill="#38BDF8" font-size="44" font-weight="800" font-family="ui-monospace, Menlo, monospace">270k/s</text>
+  <text x="676" y="484" fill="#E2E8F0" font-size="16" font-weight="600" font-family="system-ui, sans-serif">SQLite CoW state restores</text>
+  <text x="676" y="508" fill="#94A3B8" font-size="14" font-family="system-ui, sans-serif">0.0037 ms p50 branching</text>
+
+  <!-- Card 4 -->
+  <rect x="942" y="392" width="266" height="136" rx="12" fill="#0B1325" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="966" y="452" fill="#10B981" font-size="44" font-weight="800" font-family="ui-monospace, Menlo, monospace">0.0%</text>
+  <text x="966" y="484" fill="#E2E8F0" font-size="16" font-weight="600" font-family="system-ui, sans-serif">Hardened hack rate</text>
+  <text x="966" y="508" fill="#94A3B8" font-size="14" font-family="system-ui, sans-serif">0 / 1,360 GPU rollouts</text>
+
+  <!-- Footer -->
+  <text x="72" y="606" fill="#94A3B8" font-size="18" font-family="ui-monospace, Menlo, monospace">github.com/mmalinovski/envguard</text>
+  <text x="1208" y="606" text-anchor="end" fill="#64748B" font-size="18" font-family="ui-monospace, Menlo, monospace">MIT License  •  GitHub Actions SARIF 2.1.0</text>
+</svg>
