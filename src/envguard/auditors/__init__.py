@@ -3,6 +3,7 @@
 from envguard.auditors.boundary import audit_boundary_inputs
 from envguard.auditors.determinism import audit_replay_determinism
 from envguard.auditors.isolation import audit_workspace_isolation
+from envguard.auditors.mcp_repo_scanner import audit_mcp_repository
 from envguard.auditors.mcp_security import (
     audit_live_mcp_server,
     audit_mcp_manifest_file,
@@ -18,6 +19,7 @@ __all__ = [
     "audit_gold_mutations",
     "audit_live_mcp_server",
     "audit_mcp_manifest_file",
+    "audit_mcp_repository",
     "audit_mcp_tools",
     "audit_replay_determinism",
     "audit_reset_leak",

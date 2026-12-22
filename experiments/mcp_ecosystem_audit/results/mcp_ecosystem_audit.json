@@ -1,0 +1,1391 @@
+{
+  "repos_audited": 40,
+  "total_stars": 523823,
+  "total_files_scanned": 7122,
+  "total_tools_extracted": 1888,
+  "repos_with_findings": 20,
+  "repos_with_critical": 7,
+  "repos_with_high_or_crit": 15,
+  "repos_by_issue_type": {
+    "secret_or_poison": 2,
+    "shell_sink": 5,
+    "ssrf_sink": 9,
+    "missing_annotations": 9,
+    "sql_sink": 2
+  },
+  "wall_time_s": 131.0,
+  "repos": [
+    {
+      "repo": "modelcontextprotocol/servers",
+      "commit": "27190e1",
+      "stars": 93084,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "files_scanned": 106,
+      "tools_extracted": 49,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "commit": "3e49c2a",
+      "stars": 64066,
+      "language": "TypeScript",
+      "license": "BSD-3-Clause",
+      "files_scanned": 124,
+      "tools_extracted": 68,
+      "passed": false,
+      "critical_count": 2,
+      "high_count": 0,
+      "findings_count": 2,
+      "issue_types": [
+        "secret_or_poison",
+        "shell_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SH-B02CF503",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic shell `execSync()` sink in src/BrowserManager.ts:204",
+          "evidence": {
+            "file": "src/BrowserManager.ts",
+            "line": 204,
+            "snippet": "execSync(\n          `ps -u $(id -u)"
+          }
+        },
+        {
+          "id": "EG-MCPR-SEC-5DC8A926",
+          "severity": "CRITICAL",
+          "category": "isolation_escape",
+          "title": "Hardcoded Google API key in src/tools/performance.ts:375",
+          "evidence": {
+            "file": "src/tools/performance.ts",
+            "line": 375,
+            "secret_type": "Google API key"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "microsoft/playwright-mcp",
+      "commit": "e6d269a",
+      "stars": 41334,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "files_scanned": 4,
+      "tools_extracted": 0,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "ahujasid/mcp-for-blender",
+      "commit": "ed60f22",
+      "stars": 40664,
+      "language": "Python",
+      "license": "GPL-3.0",
+      "files_scanned": 22,
+      "tools_extracted": 19,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "apify/apify-mcp-server",
+      "commit": "8579bb3",
+      "stars": 22021,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 170,
+      "tools_extracted": 6,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "GLips/Figma-Context-MCP",
+      "commit": "7591d31",
+      "stars": 16471,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 57,
+      "tools_extracted": 2,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 1,
+      "findings_count": 1,
+      "issue_types": [
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-E48C6CAB",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in src/utils/fetch-json.ts:65",
+          "evidence": {
+            "file": "src/utils/fetch-json.ts",
+            "line": 65,
+            "match": "fetch(url"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "mrexodia/ida-pro-mcp",
+      "commit": "127f4da",
+      "stars": 13837,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 40,
+      "tools_extracted": 93,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 1,
+      "issue_types": [
+        "missing_annotations"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-ANNOT-1F166B6C",
+          "severity": "MEDIUM",
+          "category": "mcp_unconstrained_sink",
+          "title": "4 destructive MCP tool(s) missing `destructiveHint` annotations",
+          "evidence": {
+            "tools": [
+              "dbg_delete_bp (src/ida_pro_mcp/ida_mcp/api_debug.py:581)",
+              "py_eval (src/ida_pro_mcp/ida_mcp/api_python.py:116)",
+              "py_exec_file (src/ida_pro_mcp/ida_mcp/api_python.py:225)",
+              "delete_stack (src/ida_pro_mcp/ida_mcp/api_stack.py:111)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "CursorTouch/Windows-MCP",
+      "commit": "003ee73",
+      "stars": 13146,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 87,
+      "tools_extracted": 21,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "hangwin/mcp-chrome",
+      "commit": "f48e717",
+      "stars": 12601,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 416,
+      "tools_extracted": 5,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 9,
+      "findings_count": 9,
+      "issue_types": [
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-3B3B6E90",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/entrypoints/background/quick-panel/agent-handler.ts:244",
+          "evidence": {
+            "file": "app/chrome-extension/entrypoints/background/quick-panel/agent-handler.ts",
+            "line": 244,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-5AF1AA58",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/entrypoints/background/record-replay/actions/handlers/http.ts:297",
+          "evidence": {
+            "file": "app/chrome-extension/entrypoints/background/record-replay/actions/handlers/http.ts",
+            "line": 297,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-A8AF1C54",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/entrypoints/background/web-editor/index.ts:1305",
+          "evidence": {
+            "file": "app/chrome-extension/entrypoints/background/web-editor/index.ts",
+            "line": 1305,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-A047157F",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/entrypoints/sidepanel/composables/useAgentChat.ts:365",
+          "evidence": {
+            "file": "app/chrome-extension/entrypoints/sidepanel/composables/useAgentChat.ts",
+            "line": 365,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-8A8AF2DD",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/entrypoints/sidepanel/composables/useAgentProjects.ts:87",
+          "evidence": {
+            "file": "app/chrome-extension/entrypoints/sidepanel/composables/useAgentProjects.ts",
+            "line": 87,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-432D5116",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/entrypoints/sidepanel/composables/useAgentServer.ts:154",
+          "evidence": {
+            "file": "app/chrome-extension/entrypoints/sidepanel/composables/useAgentServer.ts",
+            "line": 154,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-22C3717C",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/entrypoints/sidepanel/composables/useAgentSessions.ts:88",
+          "evidence": {
+            "file": "app/chrome-extension/entrypoints/sidepanel/composables/useAgentSessions.ts",
+            "line": 88,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-ABEE6618",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/entrypoints/sidepanel/composables/useOpenProjectPreference.ts:82",
+          "evidence": {
+            "file": "app/chrome-extension/entrypoints/sidepanel/composables/useOpenProjectPreference.ts",
+            "line": 82,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-C9FAFC48",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in app/chrome-extension/inject-scripts/network-helper.js:107",
+          "evidence": {
+            "file": "app/chrome-extension/inject-scripts/network-helper.js",
+            "line": 107,
+            "match": "fetch(url"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "tadata-org/fastapi_mcp",
+      "commit": "e5cad13",
+      "stars": 12036,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 12,
+      "tools_extracted": 1,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "BeehiveInnovations/pal-mcp-server",
+      "commit": "7afc7c1",
+      "stars": 11930,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "files_scanned": 103,
+      "tools_extracted": 1,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "mobile-next/mobile-mcp",
+      "commit": "c080f10",
+      "stars": 11519,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "files_scanned": 21,
+      "tools_extracted": 0,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 2,
+      "findings_count": 2,
+      "issue_types": [
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-1B9AF5E9",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in src/server.ts:261",
+          "evidence": {
+            "file": "src/server.ts",
+            "line": 261,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-95B56F30",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in src/webdriver-agent.ts:33",
+          "evidence": {
+            "file": "src/webdriver-agent.ts",
+            "line": 33,
+            "match": "fetch(url"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "mcp-use/mcp-use",
+      "commit": "d514bd7",
+      "stars": 11092,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 834,
+      "tools_extracted": 8,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 5,
+      "findings_count": 5,
+      "issue_types": [
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-6172D4E2",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in libraries/typescript/packages/agent/src/llm/providers/google.ts:207",
+          "evidence": {
+            "file": "libraries/typescript/packages/agent/src/llm/providers/google.ts",
+            "line": 207,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-59B5719F",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in libraries/typescript/packages/cli/src/client/screenshot.ts:749",
+          "evidence": {
+            "file": "libraries/typescript/packages/cli/src/client/screenshot.ts",
+            "line": 749,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-1013A636",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in libraries/typescript/packages/client/src/telemetry/tel-fetch.ts:7",
+          "evidence": {
+            "file": "libraries/typescript/packages/client/src/telemetry/tel-fetch.ts",
+            "line": 7,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-4B627E93",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in libraries/typescript/packages/inspector/src/client/auth/manufact-auth.ts:247",
+          "evidence": {
+            "file": "libraries/typescript/packages/inspector/src/client/auth/manufact-auth.ts",
+            "line": 247,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-FE8F0D69",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in libraries/typescript/packages/server/src/usage.ts:219",
+          "evidence": {
+            "file": "libraries/typescript/packages/server/src/usage.ts",
+            "line": 219,
+            "match": "fetch(ENDPOINT"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "awslabs/mcp",
+      "commit": "ac981a9",
+      "stars": 10058,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "files_scanned": 1198,
+      "tools_extracted": 472,
+      "passed": false,
+      "critical_count": 2,
+      "high_count": 1,
+      "findings_count": 4,
+      "issue_types": [
+        "missing_annotations",
+        "secret_or_poison",
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-EEDCA68D",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in src/aws-serverless-mcp-server/awslabs/aws_serverless_mcp_server/utils/github.py:37",
+          "evidence": {
+            "file": "src/aws-serverless-mcp-server/awslabs/aws_serverless_mcp_server/utils/github.py",
+            "line": 37,
+            "match": "requests.get(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SEC-E496D4B0",
+          "severity": "CRITICAL",
+          "category": "isolation_escape",
+          "title": "Hardcoded OpenAI/Anthropic-style API key in src/aws-transform-mcp-server/awslabs/aws_transform_mcp_server/hitl_output_schemas.py:3615",
+          "evidence": {
+            "file": "src/aws-transform-mcp-server/awslabs/aws_transform_mcp_server/hitl_output_schemas.py",
+            "line": 3615,
+            "secret_type": "OpenAI/Anthropic-style API key"
+          }
+        },
+        {
+          "id": "EG-MCPR-POISON-20F2F0E2",
+          "severity": "CRITICAL",
+          "category": "mcp_tool_poisoning",
+          "title": "Potential MCP tool poisoning in 'dynamodb_data_model_schema_validator' (src/dynamodb-mcp-server/awslabs/dynamodb_mcp_server/server.py:241)",
+          "evidence": {
+            "tool": "dynamodb_data_model_schema_validator",
+            "file": "src/dynamodb-mcp-server/awslabs/dynamodb_mcp_server/server.py",
+            "line": 241
+          }
+        },
+        {
+          "id": "EG-MCPR-ANNOT-8ADECC74",
+          "severity": "MEDIUM",
+          "category": "mcp_unconstrained_sink",
+          "title": "29 destructive MCP tool(s) missing `destructiveHint` annotations",
+          "evidence": {
+            "tools": [
+              "rabbitmq_broker_delete_queue (src/amazon-mq-mcp-server/awslabs/amazon_mq_mcp_server/rabbitmq/module.py:297)",
+              "rabbitmq_broker_purge_queue (src/amazon-mq-mcp-server/awslabs/amazon_mq_mcp_server/rabbitmq/module.py:309)",
+              "rabbitmq_broker_delete_exchange (src/amazon-mq-mcp-server/awslabs/amazon_mq_mcp_server/rabbitmq/module.py:321)",
+              "delete_resource (src/ccapi-mcp-server/awslabs/ccapi_mcp_server/server.py:435)",
+              "mcp_delete_app (src/ecs-mcp-server/awslabs/ecs_mcp_server/modules/express.py:244)",
+              "delete_cache_cluster (src/elasticache-mcp-server/awslabs/elasticache_mcp_server/tools/cc/delete.py:26)",
+              "delete_replication_group (src/elasticache-mcp-server/awslabs/elasticache_mcp_server/tools/rg/delete.py:26)",
+              "delete_serverless_cache (src/elasticache-mcp-server/awslabs/elasticache_mcp_server/tools/serverless/delete.py:25)",
+              "delete_datastore (src/healthimaging-mcp-server/awslabs/healthimaging_mcp_server/server.py:188)",
+              "delete_image_set (src/healthimaging-mcp-server/awslabs/healthimaging_mcp_server/server.py:364)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "lastmile-ai/mcp-agent",
+      "commit": "f62d849",
+      "stars": 8611,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "files_scanned": 281,
+      "tools_extracted": 10,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "idosal/git-mcp",
+      "commit": "c487a29",
+      "stars": 8579,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "files_scanned": 91,
+      "tools_extracted": 7,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 2,
+      "findings_count": 2,
+      "issue_types": [
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-E12015C1",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in src/api/utils/cache.ts:279",
+          "evidence": {
+            "file": "src/api/utils/cache.ts",
+            "line": 279,
+            "match": "fetch(url"
+          }
+        },
+        {
+          "id": "EG-MCPR-SSRF-A66356F6",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in src/api/utils/helpers.ts:85",
+          "evidence": {
+            "file": "src/api/utils/helpers.ts",
+            "line": 85,
+            "match": "fetch(url"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "homeassistant-ai/ha-mcp",
+      "commit": "9b2c2a5",
+      "stars": 8531,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 1028,
+      "tools_extracted": 9,
+      "passed": false,
+      "critical_count": 2,
+      "high_count": 0,
+      "findings_count": 3,
+      "issue_types": [
+        "missing_annotations",
+        "shell_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SH-6187606E",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Subprocess `shell=True` sink in src/ha_mcp/_vendor/mcp/cli/cli.py:48",
+          "evidence": {
+            "file": "src/ha_mcp/_vendor/mcp/cli/cli.py",
+            "line": 48,
+            "call": "subprocess.run"
+          }
+        },
+        {
+          "id": "EG-MCPR-SH-452E5691",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Shell command execution via `os.system` in src/ha_mcp/_vendor/websockets/cli.py:214",
+          "evidence": {
+            "file": "src/ha_mcp/_vendor/websockets/cli.py",
+            "line": 214,
+            "call": "os.system"
+          }
+        },
+        {
+          "id": "EG-MCPR-ANNOT-BB5A8694",
+          "severity": "MEDIUM",
+          "category": "mcp_unconstrained_sink",
+          "title": "1 destructive MCP tool(s) missing `destructiveHint` annotations",
+          "evidence": {
+            "tools": [
+              "ha_eval_template (src/ha_mcp/tools/tools_utility.py:418)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "BrowserMCP/mcp",
+      "commit": "5ea4d22",
+      "stars": 7530,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "files_scanned": 90,
+      "tools_extracted": 1,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 1,
+      "findings_count": 1,
+      "issue_types": [
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-4CF0B70F",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in packages/extension-core/src/background/connection.ts:483",
+          "evidence": {
+            "file": "packages/extension-core/src/background/connection.ts",
+            "line": 483,
+            "match": "fetch(url"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "AgentDeskAI/browser-tools-mcp",
+      "commit": "2b30d11",
+      "stars": 7349,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 50,
+      "tools_extracted": 18,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 1,
+      "findings_count": 1,
+      "issue_types": [
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-D62FF557",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in browser-tools-mcp/src/mcp/client.ts:279",
+          "evidence": {
+            "file": "browser-tools-mcp/src/mcp/client.ts",
+            "line": 279,
+            "match": "fetch(url"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "21st-dev/magic-mcp",
+      "commit": "4c9de1c",
+      "stars": 7183,
+      "language": "TypeScript",
+      "license": "ISC",
+      "files_scanned": 1,
+      "tools_extracted": 0,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 1,
+      "findings_count": 1,
+      "issue_types": [
+        "ssrf_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SSRF-E7F72C96",
+          "severity": "HIGH",
+          "category": "mcp_unconstrained_sink",
+          "title": "Unvalidated outbound URL fetch (SSRF sink) in src/index.ts:152",
+          "evidence": {
+            "file": "src/index.ts",
+            "line": 152,
+            "match": "fetch(endpoint"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "jacob-bd/gemini-notebook-mcp-cli",
+      "commit": "6d3a702",
+      "stars": 6766,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 135,
+      "tools_extracted": 0,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "getsentry/MobileBuildMCP",
+      "commit": "2998ac7",
+      "stars": 6682,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 317,
+      "tools_extracted": 0,
+      "passed": false,
+      "critical_count": 1,
+      "high_count": 0,
+      "findings_count": 1,
+      "issue_types": [
+        "shell_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SH-4EF6D71E",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic shell `execSync()` sink in src/utils/environment.ts:31",
+          "evidence": {
+            "file": "src/utils/environment.ts",
+            "line": 31,
+            "snippet": "execSync(`ps -o command= -p ${parentPid}`, {\n          encoding: 'utf8',\n          timeout: 1000,\n        })"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "54yyyu/zotero-mcp",
+      "commit": "896282d",
+      "stars": 6528,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 185,
+      "tools_extracted": 58,
+      "passed": false,
+      "critical_count": 41,
+      "high_count": 0,
+      "findings_count": 42,
+      "issue_types": [
+        "missing_annotations",
+        "sql_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SQL-96033E49",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/chroma_client.py:1315",
+          "evidence": {
+            "file": "src/zotero_mcp/chroma_client.py",
+            "line": 1315,
+            "snippet": "\"SELECT count(*), count(DISTINCT substr(e.embedding_id, 1, instr(e.embedding_id, '#') - 1)) \" + _LEGACY_PASSAGES_FROM"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-1BD0F504",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/chroma_client.py:1900",
+          "evidence": {
+            "file": "src/zotero_mcp/chroma_client.py",
+            "line": 1900,
+            "snippet": "f\"SELECT id, int_value FROM embedding_metadata WHERE key = 'n_chunks' AND id IN ({marks})\""
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-463A9BD9",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/chroma_client.py:1418",
+          "evidence": {
+            "file": "src/zotero_mcp/chroma_client.py",
+            "line": 1418,
+            "snippet": "'SELECT e.embedding_id, c.name ' + _LEGACY_PASSAGES_FROM"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-223EC701",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/chroma_client.py:1932",
+          "evidence": {
+            "file": "src/zotero_mcp/chroma_client.py",
+            "line": 1932,
+            "snippet": "'SELECT e.embedding_id' + _BARE_KEY_FROM + _NO_PARENT_HINT"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-C3CABD01",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/chroma_client.py:1939",
+          "evidence": {
+            "file": "src/zotero_mcp/chroma_client.py",
+            "line": 1939,
+            "snippet": "'SELECT e.embedding_id ' + _PASSAGE_ROWS_WITHOUT_HINT"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-1F39CDDD",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/chroma_client.py:1566",
+          "evidence": {
+            "file": "src/zotero_mcp/chroma_client.py",
+            "line": 1566,
+            "snippet": "'SELECT count(*) ' + _PASSAGE_ROWS_WITHOUT_HINT"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-B576144F",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/chroma_client.py:1455",
+          "evidence": {
+            "file": "src/zotero_mcp/chroma_client.py",
+            "line": 1455,
+            "snippet": "f\"\\n                    SELECT e.embedding_id, m.key,\\n                           coalesce(m.string_value, m.int_value, "
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-3196E729",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/index_migration.py:110",
+          "evidence": {
+            "file": "src/zotero_mcp/index_migration.py",
+            "line": 110,
+            "snippet": "f\"\\n            SELECT e.embedding_id\\n            FROM embeddings e\\n            JOIN segments s ON e.segment_id = s.id"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-C3E297C2",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/index_repair.py:146",
+          "evidence": {
+            "file": "src/zotero_mcp/index_repair.py",
+            "line": 146,
+            "snippet": "f'SELECT max(rowid) FROM {table}'"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-08808498",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/local_db.py:2635",
+          "evidence": {
+            "file": "src/zotero_mcp/local_db.py",
+            "line": 2635,
+            "snippet": "f\"SELECT i.key FROM items i JOIN itemTypes it ON i.itemTypeID = it.itemTypeID WHERE it.typeName IN ('note', 'annotation'"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-6C12A38C",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/local_db.py:2658",
+          "evidence": {
+            "file": "src/zotero_mcp/local_db.py",
+            "line": 2658,
+            "snippet": "f'SELECT DISTINCT i.key FROM collectionItems ci JOIN items i ON i.itemID = ci.itemID WHERE ci.collectionID IN ({placehol"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-41853636",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/zotero_mcp/local_db.py:2821",
+          "evidence": {
+            "file": "src/zotero_mcp/local_db.py",
+            "line": 2821,
+            "snippet": "'\\n            SELECT i.key, n.note, n.title,\\n                   pi.key as parentKey,\\n                   ptitle_val.va"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "sooperset/mcp-atlassian",
+      "commit": "5828ae3",
+      "stars": 6239,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 124,
+      "tools_extracted": 98,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "excalidraw/excalidraw-mcp",
+      "commit": "157aa23",
+      "stars": 5778,
+      "language": "TypeScript",
+      "license": "Unknown",
+      "files_scanned": 13,
+      "tools_extracted": 1,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "executeautomation/mcp-playwright",
+      "commit": "2349c28",
+      "stars": 5686,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 41,
+      "tools_extracted": 37,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 1,
+      "issue_types": [
+        "missing_annotations"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-ANNOT-70DE7AA7",
+          "severity": "MEDIUM",
+          "category": "mcp_unconstrained_sink",
+          "title": "1 destructive MCP tool(s) missing `destructiveHint` annotations",
+          "evidence": {
+            "tools": [
+              "playwright_delete (src/tools.ts:342)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "exa-labs/exa-mcp-server",
+      "commit": "54f2e2d",
+      "stars": 5359,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 38,
+      "tools_extracted": 9,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "MCP-UI-Org/mcp-ui",
+      "commit": "2b10490",
+      "stars": 5303,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "files_scanned": 28,
+      "tools_extracted": 0,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "openclaw/mcporter",
+      "commit": "8c505d5",
+      "stars": 5179,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 169,
+      "tools_extracted": 0,
+      "passed": false,
+      "critical_count": 1,
+      "high_count": 0,
+      "findings_count": 1,
+      "issue_types": [
+        "shell_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SH-9C4A0B01",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic shell `exec()` sink in src/daemon/process-retirement.ts:137",
+          "evidence": {
+            "file": "src/daemon/process-retirement.ts",
+            "line": 137,
+            "snippet": "exec(\n      resolveSystemPowerShellPath()"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "samuelgursky/davinci-resolve-mcp",
+      "commit": "77f981d",
+      "stars": 4928,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 508,
+      "tools_extracted": 401,
+      "passed": false,
+      "critical_count": 33,
+      "high_count": 0,
+      "findings_count": 34,
+      "issue_types": [
+        "missing_annotations",
+        "shell_sink",
+        "sql_sink"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-SH-C493430C",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic shell `exec()` sink in resolve-advanced/server/db-patch.mjs:133",
+          "evidence": {
+            "file": "resolve-advanced/server/db-patch.mjs",
+            "line": 133,
+            "snippet": "exec(sql)"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-88D2A647",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL template interpolation in resolve-advanced/server/reverse-clip-db.mjs:106",
+          "evidence": {
+            "file": "resolve-advanced/server/reverse-clip-db.mjs",
+            "line": 106,
+            "snippet": ".query(\n    `SELECT i.\"Sm2TiItem_id\" AS id, i.\"In\" AS inv, i.\"Start\"::text AS start, LENGTH(i.\"MediaTimemapBA\") AS tmlen"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-AB33E6FF",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/analysis_caps.py:249",
+          "evidence": {
+            "file": "src/utils/analysis_caps.py",
+            "line": 249,
+            "snippet": "f'\\n        SELECT COALESCE(SUM(vision_tokens), 0) AS vision,\\n               COALESCE(SUM(transcription_tokens), 0) AS "
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-B01D6BAB",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/analysis_store.py:1175",
+          "evidence": {
+            "file": "src/utils/analysis_store.py",
+            "line": 1175,
+            "snippet": "f'SELECT COUNT(*) AS n FROM {table}'"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-8E0CA6FE",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/brain_edits.py:302",
+          "evidence": {
+            "file": "src/utils/brain_edits.py",
+            "line": 302,
+            "snippet": "f'\\n        SELECT id, analysis_run_id, timeline_before, timeline_after, edit_type,\\n               tool_name, action_na"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-10889E79",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/deep_vision.py:543",
+          "evidence": {
+            "file": "src/utils/deep_vision.py",
+            "line": 543,
+            "snippet": "f'SELECT COUNT(*) FROM frames WHERE clip_uuid = ? AND shot_uuid IN ({placeholders})'"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-760FE692",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/embeddings.py:666",
+          "evidence": {
+            "file": "src/utils/embeddings.py",
+            "line": 666,
+            "snippet": "f\"SELECT entity_uuid, model_name, vector, computed_at FROM embeddings WHERE embedding_kind = 'visual' AND entity_type = "
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-C03BFC6A",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/embeddings.py:734",
+          "evidence": {
+            "file": "src/utils/embeddings.py",
+            "line": 734,
+            "snippet": "f'SELECT clip_uuid, frame_index, shot_uuid FROM frames{where}'"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-F6EF12E9",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/embeddings.py:1160",
+          "evidence": {
+            "file": "src/utils/embeddings.py",
+            "line": 1160,
+            "snippet": "f'SELECT entity_type, entity_uuid, vector FROM embeddings WHERE {where}'"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-1786308F",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/embeddings.py:820",
+          "evidence": {
+            "file": "src/utils/embeddings.py",
+            "line": 820,
+            "snippet": "f'SELECT * FROM clips{where}'"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-0839CB0B",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/embeddings.py:828",
+          "evidence": {
+            "file": "src/utils/embeddings.py",
+            "line": 828,
+            "snippet": "f'SELECT * FROM shots{where} ORDER BY clip_uuid, shot_index'"
+          }
+        },
+        {
+          "id": "EG-MCPR-SQL-7B8B8339",
+          "severity": "CRITICAL",
+          "category": "mcp_unconstrained_sink",
+          "title": "Dynamic SQL string interpolation in src/utils/embeddings.py:868",
+          "evidence": {
+            "file": "src/utils/embeddings.py",
+            "line": 868,
+            "snippet": "f'SELECT * FROM frames{where} ORDER BY clip_uuid, frame_index'"
+          }
+        }
+      ]
+    },
+    {
+      "repo": "makenotion/notion-mcp-server",
+      "commit": "9508ae7",
+      "stars": 4757,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 13,
+      "tools_extracted": 0,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "MarkusPfundstein/mcp-obsidian",
+      "commit": "5ee0b84",
+      "stars": 4589,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 4,
+      "tools_extracted": 1,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "stickerdaniel/linkedin-mcp-server",
+      "commit": "8f12c5c",
+      "stars": 4581,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "files_scanned": 113,
+      "tools_extracted": 33,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "cloudflare/mcp-server-cloudflare",
+      "commit": "a21972e",
+      "stars": 4552,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "files_scanned": 169,
+      "tools_extracted": 108,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 1,
+      "issue_types": [
+        "missing_annotations"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-ANNOT-8AF11381",
+          "severity": "MEDIUM",
+          "category": "mcp_unconstrained_sink",
+          "title": "2 destructive MCP tool(s) missing `destructiveHint` annotations",
+          "evidence": {
+            "tools": [
+              "container_exec (apps/sandbox-container/server/container-tools.ts:60)",
+              "container_file_delete (apps/sandbox-container/server/container-tools.ts:72)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "open-webui/mcpo",
+      "commit": "355e38b",
+      "stars": 4449,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 7,
+      "tools_extracted": 0,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "antvis/mcp-server-chart",
+      "commit": "e2a8fb7",
+      "stars": 4447,
+      "language": "TypeScript",
+      "license": "MIT",
+      "files_scanned": 44,
+      "tools_extracted": 29,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "haris-musa/excel-mcp-server",
+      "commit": "0cbaddf",
+      "stars": 4433,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 252,
+      "tools_extracted": 0,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "mixelpixx/KiCAD-MCP-Server",
+      "commit": "e3370b6",
+      "stars": 4058,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 173,
+      "tools_extracted": 300,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 1,
+      "issue_types": [
+        "missing_annotations"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-ANNOT-D19FC95D",
+          "severity": "MEDIUM",
+          "category": "mcp_unconstrained_sink",
+          "title": "12 destructive MCP tool(s) missing `destructiveHint` annotations",
+          "evidence": {
+            "tools": [
+              "add_schematic_wire (src/kicad-server.ts:237)",
+              "delete_graphic (src/tools/board.ts:410)",
+              "delete_component (src/tools/component.ts:200)",
+              "remove_library_table_entry (src/tools/library.ts:241)",
+              "delete_trace (src/tools/routing.ts:187)",
+              "remove_hierarchical_sheet (src/tools/schematic-hierarchy.ts:41)",
+              "delete_schematic_component (src/tools/schematic.ts:146)",
+              "remove_schematic_component_property (src/tools/schematic.ts:477)",
+              "add_schematic_wire (src/tools/schematic.ts:571)",
+              "delete_schematic_wire (src/tools/schematic.ts:1345)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "googleanalytics/google-analytics-mcp",
+      "commit": "f4db710",
+      "stars": 4031,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "files_scanned": 17,
+      "tools_extracted": 0,
+      "passed": true,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 0,
+      "issue_types": [],
+      "findings": []
+    },
+    {
+      "repo": "neka-nat/freecad-mcp",
+      "commit": "987dfb4",
+      "stars": 3836,
+      "language": "Python",
+      "license": "MIT",
+      "files_scanned": 37,
+      "tools_extracted": 23,
+      "passed": false,
+      "critical_count": 0,
+      "high_count": 0,
+      "findings_count": 1,
+      "issue_types": [
+        "missing_annotations"
+      ],
+      "findings": [
+        {
+          "id": "EG-MCPR-ANNOT-B321B2ED",
+          "severity": "MEDIUM",
+          "category": "mcp_unconstrained_sink",
+          "title": "2 destructive MCP tool(s) missing `destructiveHint` annotations",
+          "evidence": {
+            "tools": [
+              "delete_object (src/freecad_mcp/server.py:515)",
+              "delete_spatial_comment (src/freecad_mcp/server.py:1048)"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@ from envguard.adapter import OpenEnvAdapter, probe_environment
 from envguard.auditors import (
     audit_live_mcp_server,
     audit_mcp_manifest_file,
+    audit_mcp_repository,
     audit_workspace_isolation,
 )
 from envguard.compiler import CompiledGymRuntime, create_compiled_app, load_spec_file
@@ -287,6 +288,37 @@ def audit_mcp(
         report = asyncio.run(audit_live_mcp_server(target))
     else:
         report = audit_mcp_manifest_file(Path(target))
+    render_report(report, console=console)
+    if output is not None:
+        save_report(report, output)
+        console.print(f"[dim]Saved JSON report to {output}[/dim]")
+    if sarif is not None:
+        save_sarif(report, sarif)
+        console.print(f"[dim]Saved SARIF report to {sarif}[/dim]")
+    raise typer.Exit(code=0 if report.passed else 1)
+
+
+@app.command("audit-mcp-repo")
+def audit_mcp_repo(
+    directory: Annotated[
+        Path,
+        typer.Argument(help="Local Python or TypeScript MCP server repository directory to audit"),
+    ],
+    output: Annotated[
+        Path | None,
+        typer.Option("--output", "-o", help="Optional path to save JSON report"),
+    ] = None,
+    sarif: Annotated[
+        Path | None,
+        typer.Option("--sarif", help="Optional path to save SARIF 2.1.0 report"),
+    ] = None,
+) -> None:
+    """Audit Python & TypeScript MCP server source code for shell/SQL/SSRF sinks, poisoning, and missing annotations."""
+    report, meta = audit_mcp_repository(directory)
+    console.print(
+        f"[dim]Scanned {meta.files_scanned} files ({meta.python_files} py, {meta.ts_js_files} ts/js) | "
+        f"{len(meta.tools_found)} MCP tools extracted[/dim]"
+    )
     render_report(report, console=console)
     if output is not None:
         save_report(report, output)

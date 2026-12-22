@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540">
+  <rect width="1200" height="540" fill="#0B1120" rx="12"/>
+  <rect x="0" y="0" width="1200" height="5" fill="#10B981"/>
+
+  <text x="48" y="54" fill="#F8FAFC" font-size="24" font-weight="800" font-family="system-ui, -apple-system, sans-serif">
+    Open-Source MCP Server Security Audit (40 Top-Starred GitHub Repositories)
+  </text>
+  <text x="48" y="82" fill="#94A3B8" font-size="14" font-family="system-ui, sans-serif">
+    Static AST &amp; source audit via envguard audit-mcp-repo ($0 cost)  •  20/40 repos (50.0%) flagged  •  7/40 (17.5%) CRITICAL  •  15/40 HIGH/CRITICAL
+  </text>
+
+  <!-- Summary KPI Pills -->
+  <rect x="48" y="106" width="260" height="52" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="68" y="128" fill="#94A3B8" font-size="11" font-family="ui-monospace, monospace">REPOS AUDITED</text>
+  <text x="68" y="148" fill="#F8FAFC" font-size="18" font-weight="800" font-family="ui-monospace, monospace">40 (523,823 ★)</text>
+
+  <rect x="328" y="106" width="260" height="52" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="348" y="128" fill="#94A3B8" font-size="11" font-family="ui-monospace, monospace">ANY FINDING</text>
+  <text x="348" y="148" fill="#F59E0B" font-size="18" font-weight="800" font-family="ui-monospace, monospace">20/40 (50.0%)</text>
+
+  <rect x="608" y="106" width="260" height="52" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="628" y="128" fill="#94A3B8" font-size="11" font-family="ui-monospace, monospace">CRITICAL SINK (RCE/SQL/SEC)</text>
+  <text x="628" y="148" fill="#EF4444" font-size="18" font-weight="800" font-family="ui-monospace, monospace">7/40 (17.5%)</text>
+
+  <rect x="888" y="106" width="264" height="52" rx="8" fill="#0F172A" stroke="#1E293B"/>
+  <text x="908" y="128" fill="#94A3B8" font-size="11" font-family="ui-monospace, monospace">TOTAL TOOLS SCANNED</text>
+  <text x="908" y="148" fill="#10B981" font-size="15" font-weight="800" font-family="ui-monospace, monospace">1,888 tools · 7,122 files</text>
+
+  <text x="48" y="203" fill="#E2E8F0" font-size="14" font-weight="600" font-family="system-ui, sans-serif">Dynamic Shell / RCE Sink (CRITICAL)</text><rect x="430" y="185" width="560" height="28" rx="6" fill="#0F172A" stroke="#1E293B"/><rect x="430" y="185" width="70.0" height="28" rx="6" fill="#EF4444"/><text x="1008" y="204" fill="#F8FAFC" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">5/40 (12.5%)</text><text x="48" y="261" fill="#E2E8F0" font-size="14" font-weight="600" font-family="system-ui, sans-serif">Dynamic SQL Interpolation (CRITICAL)</text><rect x="430" y="243" width="560" height="28" rx="6" fill="#0F172A" stroke="#1E293B"/><rect x="430" y="243" width="28.0" height="28" rx="6" fill="#F97316"/><text x="1008" y="262" fill="#F8FAFC" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">2/40 (5.0%)</text><text x="48" y="319" fill="#E2E8F0" font-size="14" font-weight="600" font-family="system-ui, sans-serif">Unvalidated Outbound Fetch / SSRF (HIGH)</text><rect x="430" y="301" width="560" height="28" rx="6" fill="#0F172A" stroke="#1E293B"/><rect x="430" y="301" width="126.0" height="28" rx="6" fill="#F59E0B"/><text x="1008" y="320" fill="#F8FAFC" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">9/40 (22.5%)</text><text x="48" y="377" fill="#E2E8F0" font-size="14" font-weight="600" font-family="system-ui, sans-serif">Hardcoded Secrets / Tool Poisoning (CRITICAL)</text><rect x="430" y="359" width="560" height="28" rx="6" fill="#0F172A" stroke="#1E293B"/><rect x="430" y="359" width="28.0" height="28" rx="6" fill="#EC4899"/><text x="1008" y="378" fill="#F8FAFC" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">2/40 (5.0%)</text><text x="48" y="435" fill="#E2E8F0" font-size="14" font-weight="600" font-family="system-ui, sans-serif">Destructive Tools Missing Annotations (MED)</text><rect x="430" y="417" width="560" height="28" rx="6" fill="#0F172A" stroke="#1E293B"/><rect x="430" y="417" width="126.0" height="28" rx="6" fill="#38BDF8"/><text x="1008" y="436" fill="#F8FAFC" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">9/40 (22.5%)</text>
+
+  <text x="48" y="512" fill="#64748B" font-size="12" font-family="ui-monospace, Menlo, monospace">
+    Reproducible read-only static audit pinned to exact commit SHAs (tests &amp; node_modules excluded)
+  </text>
+  <text x="1152" y="512" text-anchor="end" fill="#64748B" font-size="12" font-family="ui-monospace, Menlo, monospace">
+    github.com/mmalinovski/envguard
+  </text>
+</svg>
