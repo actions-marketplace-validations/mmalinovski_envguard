@@ -36,6 +36,19 @@ See the full 37-Space breakdown in [docs/BENCHMARK_REPORT.md](docs/BENCHMARK_REP
 
 ---
 
+## Enterprise MCP Server Security Benchmark (40 Top-Starred GitHub Repos)
+
+Auditing the **top 40 public Python & TypeScript MCP server repositories on GitHub** (**523,823 combined stars**, **7,122 production source files**, **1,888 extracted MCP tools**) via `envguard audit-mcp-repo` at **\$0.00 cost** in 131 seconds flagged **20 of 40 repos (50.0%)**, while 20/40 passed cleanly (including `modelcontextprotocol/servers`, `microsoft/playwright-mcp`, `apify/apify-mcp-server`, and `makenotion/notion-mcp-server`):
+
+![Open-Source MCP Server Security Audit (40 Top-Starred GitHub Repositories)](experiments/mcp_ecosystem_audit/results/mcp_security_benchmark.svg)
+
+- **22.5% (9/40)** expose destructive deletion or code-execution tools missing MCP `destructiveHint` annotations—including **29 tools** in `awslabs/mcp` (`delete_resource`, `mcp_delete_app`, `delete_cache_cluster`), `container_exec` & `container_file_delete` in `cloudflare/mcp-server-cloudflare`, `py_eval` / `py_exec_file` in `mrexodia/ida-pro-mcp`, `playwright_delete` in `executeautomation/mcp-playwright`, and **12 tools** in `mixelpixx/KiCAD-MCP-Server`.
+- **22.5% (9/40)** contain unvalidated outbound URL fetches (SSRF triage signals) and **12.5% (5/40)** invoke dynamic `child_process` shell `exec`/`execSync`.
+
+Full commit-pinned report & caveats: [docs/MCP_SECURITY_BENCHMARK.md](docs/MCP_SECURITY_BENCHMARK.md).
+
+---
+
 ## Before vs. After GRPO Proof (Real `Qwen2.5-1.5B` & `Qwen2.5-3B` on Modal A10G)
 
 To measure the real post-training impact of verifier bugs across model scales, we trained both **`Qwen/Qwen2.5-1.5B-Instruct`** and **`Qwen/Qwen2.5-3B-Instruct`** with LoRA (`r=16`) + Hugging Face `TRL` `GRPOTrainer` across **60 steps × 8 generations = 480 rollouts per arm (1,920 real LLM rollouts total)** on identical procedural VAT invoice reconciliation seeds in our CoW SQLite gym:
@@ -119,9 +132,9 @@ uv run envguard sweep --community --limit 50 -o reports/ecosystem
 # 3. Static Stage 2 Dockerfile & Python verifier AST isolation audit
 uv run envguard audit-static /path/to/your-openenv-repo
 
-# 3b. Enterprise MCP Server Security Audit (tool poisoning, shadowing, sinks, spoofed annotations)
+# 3b. Enterprise MCP Server Security Audit (live URL, JSON manifest, or full Python/TS repo)
 uv run envguard audit-mcp examples/mcp/poisoned_mcp_manifest.json --sarif reports/mcp.sarif
-uv run envguard audit-mcp https://your-mcp-server.example.com/mcp
+uv run envguard audit-mcp-repo /path/to/your-mcp-server --sarif reports/mcp-repo.sarif
 
 # 4. Phase 2: Compile an OpenAPI 3.1 spec -> stateful CoW OpenEnv+MCP gym & benchmark
 uv run envguard bench-cow examples/specs/saas_billing_openapi.json -n 1000
